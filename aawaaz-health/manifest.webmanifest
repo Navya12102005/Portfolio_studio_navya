@@ -1,0 +1,12 @@
+{
+  "name": "Aawaaz Health",
+  "short_name": "Aawaaz",
+  "description": "Voice-first danger-sign companion for ASHA workers",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#0d47a1",
+  "lang": "hi",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

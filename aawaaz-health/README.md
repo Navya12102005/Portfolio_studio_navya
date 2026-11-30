@@ -25,11 +25,15 @@ Without Docker, open `index.html` in Chrome. Voice input needs Chrome or Edge (A
 - Result screen with the reason spoken aloud, ANM and 108 call buttons, a WhatsApp summary, and the nearest facility with directions
 - Recent visits saved on the phone, with an online/offline badge and a Hindi/English toggle
 - Built-in **Test** screen: 15/15 phrases from the design pack give the expected result
+- **Works offline:** installable on Android, opens with no signal after the first visit, and visits are kept on the phone
+- **Upcoming visits:** next due visits on the home screen, read aloud with one tap
+- **Optional AI understanding:** paste your own Gemini key in ⚙ Settings to extract fields from messy speech (for example "BP ek sau pachaas par sau"). The model only fills fields; the danger flag is always decided by the fixed rules. With no key, or if the AI call fails, the app uses the built-in rule-based extractor and shows "key not set"
 
 ## Environment
-No `.env` is needed. `.env.example` only reserves a name for a future cloud speech provider.
+No `.env` is needed. The optional Gemini key is entered by each user in the app and stored only on their phone; see `.env.example`.
 
 ## Files
 - `index.html`: the whole app (HTML, CSS, JS, rules)
+- `sw.js`, `manifest.webmanifest`, `icon.svg`: offline support and the installable app
 - `Dockerfile`, `docker-compose.yml`: nginx serving the app on port 3000
 - `submission/`: pitch deck PDF and a demo screen recording

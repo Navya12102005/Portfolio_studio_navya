@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d47a1">
 <title>Aawaaz Health</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--blue:#0d47a1;--red:#c62828;--amber:#f9a825;--green:#2e7d32;--bg:#f4f6fb;--ink:#14213d;--card:#fff}
 *{box-sizing:border-box}
@@ -397,7 +400,7 @@ const TESTS=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-let settings=Object.assign({lang:'hi',anm:'919999999999',doctor:'',ambulance:'108'},store.get('aawaaz_settings',{}));
+let settings=Object.assign({lang:'hi',anm:'919999999999',doctor:'',ambulance:'108',aiKey:''},store.get('aawaaz_settings',{}));
 let lang=settings.lang;
 let user=null;
 let state={screen:'login',pick:null,msg:'',listening:false,draft:null,resultId:null,token:0,fRisk:'all',fVillage:'all',loginErr:'',testResults:null};
@@ -498,8 +501,34 @@ const CONF_T=0.75,CONF_NUM=0.85,LOWCONF=0.5;
 
 /* =====================  FLOW  ===================== */
 function defaultVillage(){return(user&&user.village)||'rampur';}
-function handleTranscript(text,conf){
- const rec=extract(text,conf);rec.transcript=text;rec.speech_conf=conf;
+/* Optional AI extraction (Gemini). Off unless the user adds their own key in Settings.
+   The model only fills fields; triage() rules still decide the flag. Any failure -> rule-based extract. */
+const AI_SYMS=[...new Set([...ANC_SYMS,...NB_SYMS])];
+async function aiExtract(text,base){
+ if(!settings.aiKey||!navigator.onLine)return base;
+ const prompt=`Extract fields from this Indian ASHA home-visit note (Hindi/Hinglish). Return ONLY JSON: {"patient_name":string|null,"visit_type":"ANC"|"NEWBORN","gestation_months":number|null,"symptoms":[{"name":one of ${JSON.stringify(AI_SYMS)},"severity":"severe"|"mild"|null,"duration_days":number|null}],"bp_systolic":number|null,"bp_diastolic":number|null}. Do not add symptoms that were denied or not said. Never give advice.\nNote: ${text}`;
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(settings.aiKey),
+   {method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0}})});
+  if(!r.ok)throw 0;
+  const j=JSON.parse((await r.json()).candidates[0].content.parts[0].text);
+  const rec=Object.assign({},base);
+  if(j.patient_name)rec.patient_name=j.patient_name;
+  if(j.visit_type==='ANC'||j.visit_type==='NEWBORN')rec.visit_type=j.visit_type;
+  if(Number.isFinite(j.gestation_months))rec.gestation_months=j.gestation_months;
+  if(Array.isArray(j.symptoms))rec.symptoms=j.symptoms.filter(x=>x&&AI_SYMS.includes(x.name)&&SYM_LABEL[x.name]).map(x=>({name:x.name,severity:x.severity==='severe'||x.severity==='mild'?x.severity:null,duration_days:Number.isFinite(x.duration_days)?x.duration_days:null}));
+  rec.danger_signs_mentioned=rec.symptoms.map(x=>x.name);
+  if(Number.isFinite(j.bp_systolic)&&Number.isFinite(j.bp_diastolic))rec.vitals=Object.assign({},rec.vitals,{bp_systolic:j.bp_systolic,bp_diastolic:j.bp_diastolic});
+  rec.field_confidence=Object.assign({},rec.field_confidence,{patient_name:rec.patient_name?base.field_confidence.symptoms:0.3,gestation_months:rec.gestation_months!=null?base.field_confidence.symptoms:rec.field_confidence.gestation_months,vitals:rec.vitals.bp_systolic!=null?base.field_confidence.symptoms:1});
+  rec.followup=computeFollowup(rec);rec.missing_fields=missingFields(rec);rec._ai=true;
+  return rec;
+ }catch(e){return base;}
+}
+async function handleTranscript(text,conf){
+ let rec=extract(text,conf);
+ if(settings.aiKey&&!rec._lowConf){state.msg=lang==='hi'?'AI से समझ रहे हैं…':'Understanding with AI…';render();rec=await aiExtract(text,rec);state.msg='';}
+ rec.transcript=text;rec.speech_conf=conf;
  if(rec._lowConf){state.msg=t('repeatAsk');state.screen='home';render();speak(t('repeatAsk'));return;}
  rec.village=defaultVillage();state.draft=rec;state.screen='confirm';state.token++;render();confirmLoop(state.token);
 }
@@ -587,6 +616,22 @@ function viewLogin(){
  <div class="bad">${esc(state.loginErr)}</div>
  <button class="btn" data-act="enter">${t('enter')}</button></div>`;
 }
+function upcoming(){
+ const seen=new Set();
+ return getVisits().filter(v=>v.createdBy===user.id||v.createdBy==='asha').filter(v=>{const k=(v.patient_name||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return v.next_visit_days!=null;})
+  .map(v=>({v,due:v.ts+v.next_visit_days*864e5})).sort((a,b)=>a.due-b.due).slice(0,4);
+}
+function dueLabel(due){
+ const d=Math.round((new Date(due).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
+ if(d<0)return lang==='hi'?`${-d} दिन देर`:`${-d}d overdue`;
+ if(d===0)return lang==='hi'?'आज':'Today';if(d===1)return lang==='hi'?'कल':'Tomorrow';
+ return lang==='hi'?`${d} दिन में`:`in ${d} days`;
+}
+function upcomingHtml(){
+ const u=upcoming();if(!u.length)return'';
+ return`<h3>${lang==='hi'?'आने वाली विज़िट':'Upcoming visits'} <button class="chip" data-act="sayUpcoming">🔊 ${lang==='hi'?'सुनें':'Listen'}</button></h3>
+ ${u.map(({v,due})=>`<div class="card" style="display:flex;gap:10px;align-items:center;padding:10px 14px"><div style="flex:1"><b>${esc(v.patient_name)}</b><div class="hint" style="text-align:left">${esc(villageName(v.village))} · ${new Date(due).toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'})}</div></div><span class="pill ${due<Date.now()?'red':'green'}">${dueLabel(due)}</span></div>`).join('')}`;
+}
 function viewHome(){
  const mine=getVisits().filter(v=>v.createdBy===user.id).slice(0,6);
  return`<h2>${t('namaste')}, ${esc(user.name)}</h2>
@@ -596,6 +641,7 @@ function viewHome(){
  <div class="card"><div class="hint" style="text-align:left">${t('typeHere')}</div>
  <div class="row"><input id="typed" placeholder="Sunita, 8 mahine, sar dard, pairon mein sujan"><button class="btn small" style="flex:0 0 auto" data-act="typed">${t('submit')}</button></div>
  <details><summary>${t('demoPhrases')}</summary>${DEMO_PHRASES.map((p,i)=>`<button class="chip" data-act="chip" data-i="${i}">${esc(p)}</button>`).join('')}</details></div>
+ ${upcomingHtml()}
  <h3>${t('recent')}</h3>
  ${mine.map(v=>`<div class="card" style="display:flex;gap:10px;align-items:center"><span class="dot ${v.flag.level==='red'?'':'g'}" style="background:var(--${v.flag.level})"></span><div style="flex:1"><b>${esc(v.patient_name)}</b>${v.gestation_months!=null?' · '+v.gestation_months+(lang==='hi'?' महीने':' mo'):''}<div class="hint" style="text-align:left">${esc(villageName(v.village))} · ${fmtTime(v.ts)}</div></div><span class="pill ${v.flag.level}">${v.flag.rule_id||'OK'}</span></div>`).join('')||`<div class="hint">${t('noRecords')}</div>`}`;
 }
@@ -682,6 +728,8 @@ function viewSettings(){
  <label>${t('anmPhone')}</label><input id="s_anm" inputmode="numeric" value="${esc(settings.anm)}" placeholder="91XXXXXXXXXX">
  <label>${t('docPhone')}</label><input id="s_doc" inputmode="numeric" value="${esc(settings.doctor)}">
  <label>${t('ambNum')}</label><input id="s_amb" inputmode="numeric" value="${esc(settings.ambulance)}">
+ <label>${lang==='hi'?'AI समझ (वैकल्पिक) · Gemini API key':'AI understanding (optional) · Gemini API key'}</label><input id="s_ai" type="password" autocomplete="off" value="${esc(settings.aiKey)}" placeholder="${lang==='hi'?'key सेट नहीं — नियम-आधारित समझ चालू':'Key not set — using built-in rule-based understanding'}">
+ <div class="hint" style="text-align:left">${lang==='hi'?'Key सिर्फ़ इस फ़ोन में रहती है। AI केवल जानकारी निकालता है; खतरे का फ़्लैग हमेशा तय नियम देते हैं।':'The key stays on this phone. AI only extracts fields; the danger flag is always decided by fixed rules.'} ${settings.aiKey?'✅ AI ON':'⚪ AI OFF'}</div>
  <button class="btn" data-act="saveSettings">${t('save')}</button></div>`;
 }
 function runTests(){
@@ -753,13 +801,17 @@ const actions={
   else if(state.draft)speak(buildPrompt(state.draft));
  },
  newVisit(){stopAll();state.screen='home';state.msg='';render();doMic();},
+ sayUpcoming(){
+  const u=upcoming();if(!u.length)return;
+  speak((lang==='hi'?'आने वाली विज़िट: ':'Upcoming visits: ')+u.map(({v,due})=>`${v.patient_name}, ${dueLabel(due)}`).join('. '));
+ },
  needNum(){alert(t('needNum'));actions.nav({to:'settings'});},
  refCycle(d){
   const all=getVisits();const v=all.find(x=>x.id===d.id);if(!v)return;
   v.referral={none:'referred',referred:'reached',reached:'none'}[v.referral];putVisits(all);render();
  },
  saveSettings(){
-  settings.anm=$('#s_anm').value.trim();settings.doctor=$('#s_doc').value.trim();settings.ambulance=$('#s_amb').value.trim()||'108';
+  settings.anm=$('#s_anm').value.trim();settings.doctor=$('#s_doc').value.trim();settings.ambulance=$('#s_amb').value.trim()||'108';settings.aiKey=$('#s_ai').value.trim();
   store.set('aawaaz_settings',settings);alert('✔');
  }
 };
@@ -781,6 +833,7 @@ window.addEventListener('offline',render);
 setInterval(()=>{if(state.screen==='dashboard'&&!(document.activeElement&&document.activeElement.tagName==='SELECT'))render();},4000);
 
 seed();render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
