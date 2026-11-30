@@ -2,13 +2,17 @@
 
 An ASHA taps one button and describes a home visit aloud in Hindi or Hinglish. The app turns the speech into a structured record, reads it back, and asks one follow-up if something is missing. It then checks the visit against fixed danger-sign rules (9 antenatal, 3 newborn) and gives a **red, amber or green** result with a spoken reason. A red flag offers one-tap buttons to call the ANM or 108, send a WhatsApp summary, and see the nearest suitable facility.
 
+**🔗 Live demo:** https://aawaaz-health.vercel.app  
+**🎥 Demo video:** _YouTube link: add after upload_  
+**📄 Pitch deck:** [submission/Aawaaz_Health_Pitch_Deck.pdf](submission/Aawaaz_Health_Pitch_Deck.pdf)
+
 > Prototype. Decision support only, not a diagnosis. Facilities, patients and rules are sample data and need clinician validation before field use.
 
 ## Run it with one command (no keys needed)
 ```bash
 docker compose up --build
 ```
-Open **http://localhost:3000**. Log in as any demo user with OTP **1234**.
+Open **http://localhost:3000**. Log in as any demo user with OTP **1234**. The ANM number is preset to a sample (`+91 99999 99999`); change it in ⚙ Settings.
 
 Without Docker, open `index.html` in Chrome. Voice input needs Chrome or Edge (Android or desktop) and mic permission. Without a mic, use the text box or the demo phrases.
 

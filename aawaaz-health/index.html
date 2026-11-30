@@ -397,7 +397,7 @@ const TESTS=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-let settings=Object.assign({lang:'hi',anm:'',doctor:'',ambulance:'108'},store.get('aawaaz_settings',{}));
+let settings=Object.assign({lang:'hi',anm:'919999999999',doctor:'',ambulance:'108'},store.get('aawaaz_settings',{}));
 let lang=settings.lang;
 let user=null;
 let state={screen:'login',pick:null,msg:'',listening:false,draft:null,resultId:null,token:0,fRisk:'all',fVillage:'all',loginErr:'',testResults:null};
