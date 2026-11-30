@@ -1,133 +1,786 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d47a1">
 <title>Aawaaz Health</title>
-<meta name="theme-color" content="#0f766e">
 <style>
-:root{--bg:#f4f7f6;--card:#fff;--ink:#14201e;--mute:#5d6b68;--brand:#0f766e;--line:#dbe4e2;--red:#c62828;--amber:#b26a00;--green:#1b7f3b}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1514;--card:#17211f;--ink:#e8f0ee;--mute:#9aaba7;--line:#2a3735}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-main{max-width:520px;margin:auto;padding:16px 16px 40px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:22px;margin:0}h1 span{color:var(--brand)}
-nav{display:flex;gap:6px;margin:12px 0}nav button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
-nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.disc{font-size:12px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:6px 8px}
-.mic{display:block;margin:18px auto 6px;width:150px;height:150px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:58px;box-shadow:0 10px 30px #0f766e55;cursor:pointer}
-.mic.on{animation:p 1.1s infinite;background:#d84315}@keyframes p{0%{box-shadow:0 0 0 0 #d8431588}100%{box-shadow:0 0 0 30px #d8431500}}
-.status{text-align:center;color:var(--mute);margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
-.card h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-.f{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}.f:last-child{border:0}.f .miss{color:var(--amber);font-weight:600}
-.banner{border-radius:14px;padding:16px;color:#fff;margin:10px 0}.banner.red{background:var(--red)}.banner.amber{background:var(--amber)}.banner.green{background:var(--green)}
-.banner b{font-size:22px;display:block}.banner ul{margin:6px 0 0;padding-left:18px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns a,.btns button{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:15px}
-.b1{background:var(--red);color:#fff}.b2{background:#25d366;color:#05300f}.b3{background:var(--ink);color:var(--bg)}.b4{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
-.samples button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px}
-form{display:flex;gap:6px}input,select{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;min-width:0}
-form button{padding:10px 14px;border-radius:10px;border:0;background:var(--brand);color:#fff}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.dot.green{background:var(--green)}
-.hide{display:none}small{color:var(--mute)}
+:root{--blue:#0d47a1;--red:#c62828;--amber:#f9a825;--green:#2e7d32;--bg:#f4f6fb;--ink:#14213d;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4}
+header{background:var(--blue);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;font-size:20px;flex:1 1 auto}
+header button,header .badge{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+header button.active{background:#fff;color:var(--blue);font-weight:700}
+.badge.off{background:#e65100}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+main.wide{max-width:1100px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+h2{margin:6px 0 10px;font-size:22px}h3{margin:16px 0 6px;font-size:18px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:12px;font-size:19px;font-weight:600;padding:12px 16px;margin:8px 0;cursor:pointer;text-align:center;text-decoration:none;background:var(--blue);color:#fff}
+.btn.secondary{background:#e3e9f7;color:var(--blue)}
+.btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn.wa{background:#1b8f4e}
+.btn.small{min-height:44px;font-size:16px;width:auto;display:inline-block;padding:8px 14px}
+.mic{width:170px;height:170px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px auto;box-shadow:0 6px 18px rgba(13,71,161,.4);cursor:pointer}
+.mic span{font-size:16px;margin-top:4px;padding:0 10px;text-align:center}
+.mic.live{background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.6)}100%{box-shadow:0 0 0 30px rgba(198,40,40,0)}}
+.hint{color:#51607a;font-size:15px;text-align:center;min-height:22px}
+input,select{font-size:18px;padding:12px;border:2px solid #b7c2dc;border-radius:10px;width:100%;margin:4px 0;background:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.field{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f8}
+.field:last-child{border:0}
+.field .k{width:110px;color:#51607a;font-size:15px}.field .v{flex:1;font-weight:600}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}.dot.g{background:var(--green)}.dot.a{background:var(--amber)}
+.banner{border-radius:14px;padding:18px;color:#fff;font-size:24px;font-weight:800;text-align:center}
+.banner.red{background:var(--red)}.banner.amber{background:var(--amber);color:#2b2100}.banner.green{background:var(--green)}
+.tag{display:inline-block;background:#e3e9f7;color:var(--blue);border-radius:20px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+.chip{display:block;width:100%;text-align:left;background:#eef2fb;border:1px solid #cfd8ee;border-radius:10px;padding:10px;margin:6px 0;font-size:15px;cursor:pointer}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-weight:700;font-size:14px;color:#fff}
+.pill.red{background:var(--red)}.pill.amber{background:var(--amber);color:#2b2100}.pill.green{background:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;border-bottom:1px solid #e4e9f5;text-align:left;vertical-align:top}th{background:#eef2fb}
+.scroll{overflow-x:auto}
+.heat{display:flex;gap:10px;flex-wrap:wrap}.heat div{flex:1 1 150px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.fu{background:#fff8e1;border:2px solid var(--amber)}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+footer{position:fixed;bottom:0;left:0;right:0;background:#263238;color:#cfd8dc;font-size:13px;text-align:center;padding:8px 10px}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+label.cb{display:flex;gap:10px;align-items:center;padding:6px 0}label.cb input{width:24px;height:24px;margin:0}
 </style>
 </head>
-<body><main>
-<header><h1>Aawaaz <span>Health</span></h1><select id="lang" style="flex:0"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select></header>
-<nav><button data-v="visit" class="on">🎙️ Visit</button><button data-v="dash">📋 Dashboard</button></nav>
-<p class="disc">Prototype · decision support only, not a diagnosis · sample data · rules pending clinician validation</p>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<footer id="foot"></footer>
 
-<section id="visit">
-  <button class="mic" id="mic" aria-label="Tap and describe the visit">🎙️</button>
-  <p class="status" id="status">Button dabaiye aur visit ke baare mein boliye</p>
-  <div class="card"><h3>Suna gaya (transcript)</h3><div id="heard">—</div></div>
-  <div class="card hide" id="recCard"><h3>Record — read-back</h3><div id="rec"></div>
-    <div class="btns" style="margin-top:8px"><button class="b3" id="yes">✅ Haan, sahi hai</button><button class="b4" id="no">↺ Dobara bolein</button></div></div>
-  <div id="result"></div>
-  <div class="card"><h3>Demo phrases (if mic unavailable)</h3><div class="samples" id="samples"></div>
-    <form id="typed"><input id="txt" placeholder="Or type the visit description"><button>Go</button></form></div>
-</section>
-
-<section id="dash" class="hide">
-  <div class="card"><h3>Flagged patients — ANM view</h3><div id="list"></div></div>
-  <small>Seeded with sample patients across 3 villages; your demo visits appear on top. Stored only on this device.</small>
-</section>
-</main>
-<script src="engine.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const ANM_PHONE='+919999999999'; // sample number
-const FACILITIES=[ // SAMPLE DATA — Bhopal/Sehore region, illustrative only
- {n:'PHC Phanda',t:'PHC',lat:23.2152,lon:77.2756},{n:'CHC Berasia',t:'CHC',lat:23.6327,lon:77.4330},{n:'JP District Hospital (FRU)',t:'FRU',lat:23.2328,lon:77.3990},
- {n:'Sultania Zanana Hospital (FRU)',t:'FRU',lat:23.2620,lon:77.3970},{n:'PHC Kolar',t:'PHC',lat:23.1650,lon:77.4180},{n:'CHC Sehore',t:'CHC',lat:23.2000,lon:77.0850},
- {n:'District Hospital Sehore (FRU)',t:'FRU',lat:23.2050,lon:77.0830},{n:'PHC Bhairunda',t:'PHC',lat:22.7890,lon:77.4800},{n:'CHC Obaidullaganj',t:'CHC',lat:23.0000,lon:77.5800},
- {n:'PHC Ratibad',t:'PHC',lat:23.1200,lon:77.3200},{n:'CHC Ichhawar',t:'CHC',lat:23.0300,lon:77.0100},{n:'Hamidia Hospital (FRU)',t:'FRU',lat:23.2600,lon:77.3930}];
-const HOME={lat:23.1750,lon:77.3300}; // demo village location used if GPS denied
-const SEED=[{name:'Kamla',village:'Ratibad',level:'red',why:'BP 165/110',at:'2 Nov'},{name:'Shanti',village:'Phanda',level:'amber',why:'Hb 9.2',at:'5 Nov'},
- {name:'Raju ki patni Leela',village:'Kolar',level:'amber',why:'Fever',at:'8 Nov'},{name:'Babita',village:'Phanda',level:'green',why:'Routine ANC',at:'10 Nov'},
- {name:'Sushila',village:'Ratibad',level:'red',why:'Reduced fetal movement',at:'12 Nov'},{name:'Mamta',village:'Kolar',level:'green',why:'Routine ANC',at:'14 Nov'},
- {name:'Rani',village:'Phanda',level:'amber',why:'Swelling + headache',at:'16 Nov'},{name:'Jyoti',village:'Ratibad',level:'green',why:'Routine ANC',at:'18 Nov'},
- {name:'Asha',village:'Kolar',level:'red',why:'Bleeding',at:'20 Nov'},{name:'Kiran',village:'Phanda',level:'green',why:'Routine ANC',at:'22 Nov'}];
-let visits=[];try{visits=JSON.parse(localStorage.getItem('aawaaz_visits')||'[]')}catch(e){}
-const store=()=>{try{localStorage.setItem('aawaaz_visits',JSON.stringify(visits))}catch(e){}};
-const hi=()=>$('lang').value==='hi-IN';
+'use strict';
+/*LOGIC_START*/
+/* =====================  DATA (sample / demo only)  ===================== */
+const VILLAGES=[
+ {id:'rampur',name:'Rampur',lat:22.120,lng:80.500},
+ {id:'khamariya',name:'Khamariya',lat:22.050,lng:80.620},
+ {id:'lalpur',name:'Lalpur',lat:22.200,lng:80.450}
+];
+const FACILITIES=[
+ {id:'f1',name:'Rampur Sub-centre',type:'sc',lat:22.125,lng:80.505,tags:[]},
+ {id:'f2',name:'Khamariya Sub-centre',type:'sc',lat:22.052,lng:80.615,tags:[]},
+ {id:'f3',name:'Lalpur Sub-centre',type:'sc',lat:22.205,lng:80.452,tags:[]},
+ {id:'f4',name:'Baihar PHC',type:'phc',lat:22.100,lng:80.545,tags:['delivery']},
+ {id:'f5',name:'Lalpur PHC',type:'phc',lat:22.190,lng:80.470,tags:['delivery']},
+ {id:'f6',name:'Khamariya PHC',type:'phc',lat:22.060,lng:80.640,tags:['delivery','newborn']},
+ {id:'f7',name:'Baihar CHC',type:'chc',lat:22.105,lng:80.552,tags:['delivery','blood','newborn']},
+ {id:'f8',name:'Malajkhand CHC',type:'chc',lat:22.040,lng:80.700,tags:['delivery','blood','newborn']},
+ {id:'f9',name:'Rampur PHC',type:'phc',lat:22.135,lng:80.490,tags:['delivery']},
+ {id:'f10',name:'District Hospital',type:'dh',lat:21.810,lng:80.190,tags:['delivery','blood','newborn','icu']}
+];
+/* Deterministic triage rules. DRAFT: must be validated by a clinician before any field use.
+   Conditions: "sym:<name>" or "bpHigh" (>=140/90). A rule fires if ALL of `all` and ANY of `any` hold. */
+const RULES=[
+ {id:'ANC-01',visit:'ANC',level:'red',emergency:true,any:['sym:bleeding'],needs:['delivery','blood'],
+  reason:{hi:'गर्भावस्था में खून आना खतरे का संकेत है।',en:'Bleeding during pregnancy is a danger sign.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'ANC-02',visit:'ANC',level:'red',emergency:true,any:['sym:convulsion'],needs:['delivery','blood'],
+  reason:{hi:'दौरा पड़ना आपात स्थिति है।',en:'Convulsions are an emergency.'},
+  action:{hi:'तुरंत एम्बुलेंस बुलाएँ।',en:'Call an ambulance now.'}},
+ {id:'ANC-03',visit:'ANC',level:'red',all:['sym:headache','sym:swelling'],needs:['delivery'],
+  reason:{hi:'सिर दर्द और सूजन: गर्भावस्था में उच्च रक्तचाप की आशंका।',en:'Headache with swelling: possible high blood pressure in pregnancy.'},
+  action:{hi:'आज ही PHC रेफर करें।',en:'Refer to the PHC today.'}},
+ {id:'ANC-04',visit:'ANC',level:'red',any:['sym:blurred vision'],needs:['delivery'],
+  reason:{hi:'धुंधला दिखना उच्च रक्तचाप का संकेत हो सकता है।',en:'Blurred vision can signal high blood pressure.'},
+  action:{hi:'आज ही PHC रेफर करें।',en:'Refer to the PHC today.'}},
+ {id:'ANC-05',visit:'ANC',level:'red',any:['bpHigh'],needs:['delivery'],
+  reason:{hi:'बीपी 140/90 या उससे ज़्यादा है।',en:'BP is 140/90 or higher.'},
+  action:{hi:'आज ही PHC रेफर करें।',en:'Refer to the PHC today.'}},
+ {id:'ANC-06',visit:'ANC',level:'red',any:['sym:reduced fetal movement'],needs:['delivery'],
+  reason:{hi:'बच्चे की हलचल कम होना खतरे का संकेत है।',en:'Reduced baby movement is a danger sign.'},
+  action:{hi:'आज ही जाँच के लिए भेजें।',en:'Send for a check-up today.'}},
+ {id:'ANC-07',visit:'ANC',level:'red',all:['sym:fever','sym:abdominal pain'],needs:['delivery'],
+  reason:{hi:'बुखार के साथ तेज़ पेट दर्द।',en:'Fever together with severe abdominal pain.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'ANC-08',visit:'ANC',level:'amber',any:['sym:headache'],needs:[],
+  reason:{hi:'सिर दर्द है। बीपी और नज़र की जाँच करें।',en:'Headache present. Check BP and vision.'},
+  action:{hi:'आज बीपी नापें और 48 घंटे में दोबारा देखें।',en:'Measure BP today and review within 48 hours.'}},
+ {id:'ANC-09',visit:'ANC',level:'amber',any:['sym:vomiting','sym:fever'],needs:[],
+  reason:{hi:'उल्टी या बुखार है। निगरानी रखें।',en:'Vomiting or fever. Monitor closely.'},
+  action:{hi:'खाने-पीने पर ध्यान दें; 48 घंटे में दोबारा देखें।',en:'Watch intake and review within 48 hours.'}},
+ {id:'NB-01',visit:'NEWBORN',level:'red',any:['sym:not feeding','sym:fast breathing'],needs:['newborn'],
+  reason:{hi:'नवजात दूध नहीं पी रहा या साँस तेज़ है।',en:'Newborn is not feeding or is breathing fast.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'NB-02',visit:'NEWBORN',level:'red',any:['sym:jaundice'],needs:['newborn'],
+  reason:{hi:'नवजात की आँखें या हथेली पीली हैं।',en:'Newborn has yellow eyes or palms.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'NB-03',visit:'NEWBORN',level:'red',any:['sym:cord infection'],needs:['newborn'],
+  reason:{hi:'नाल से मवाद: संक्रमण का खतरा।',en:'Pus from the cord: risk of infection.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'NB-04',visit:'NEWBORN',level:'red',emergency:true,any:['sym:convulsion'],needs:['newborn'],
+  reason:{hi:'नवजात को दौरा पड़ा: आपात स्थिति।',en:'Newborn convulsion: emergency.'},
+  action:{hi:'तुरंत एम्बुलेंस बुलाएँ।',en:'Call an ambulance now.'}},
+ {id:'NB-05',visit:'NEWBORN',level:'red',any:['sym:lethargy'],needs:['newborn'],
+  reason:{hi:'नवजात सुस्त है।',en:'Newborn is lethargic.'},
+  action:{hi:'आज ही अस्पताल भेजें।',en:'Refer to a hospital today.'}},
+ {id:'NB-06',visit:'NEWBORN',level:'amber',any:['sym:fever'],needs:[],
+  reason:{hi:'नवजात को बुखार है।',en:'Newborn has a fever.'},
+  action:{hi:'आज ही PHC में दिखाएँ।',en:'Get the baby checked at the PHC today.'}}
+];
 
-// ---------- voice ----------
-function say(text){return new Promise(res=>{$('status').textContent='🔊 '+text;if(!('speechSynthesis'in window))return res();speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang===u.lang);if(v)u.voice=v;
- u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,Math.min(15000,text.length*110))})}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
-function listen(){return new Promise((res,rej)=>{if(!SR)return rej('unsupported');rec=new SR();rec.lang=$('lang').value;rec.interimResults=true;let final='';
- rec.onresult=e=>{let s='';for(const r of e.results){s+=r[0].transcript;if(r.isFinal)final=s}$('heard').textContent=s};
- rec.onerror=e=>{listening=false;ui();rej(e.error)};rec.onend=()=>{listening=false;ui();res(final||$('heard').textContent)};
- rec.start();listening=true;ui()})}
-function ui(){$('mic').classList.toggle('on',listening);if(listening)$('status').textContent='Sun rahi hoon… (listening)'}
+/* =====================  EXTRACTION (rules-based; same JSON schema as an LLM would return)  ===================== */
+/* To use an LLM instead: send the transcript with the prompt from the pack, validate the JSON, and return it from extract(). */
+const NUMW={ek:1,'एक':1,do:2,'दो':2,teen:3,'तीन':3,char:4,chaar:4,'चार':4,paanch:5,panch:5,'पांच':5,'पाँच':5,
+ chhe:6,chhah:6,che:6,chah:6,'छह':6,'छः':6,'छे':6,'छ':6,saat:7,'सात':7,aath:8,'आठ':8,nau:9,'नौ':9,das:10,'दस':10};
+const NUM='(\\d+|'+Object.keys(NUMW).sort((a,b)=>b.length-a.length).join('|')+')';
+const toNum=s=>/^\d+$/.test(s)?parseInt(s,10):(NUMW[s]!==undefined?NUMW[s]:null);
+const RE_MONTH=new RegExp(NUM+'\\s*(?:mahine|mahina|mahin|month|months|महीने|महीना|माह)');
+const RE_DAY=new RegExp(NUM+'\\s*(?:din|dino|days?|दिन)');
+const RE_WEEK=new RegExp(NUM+'\\s*(?:hafte|hafta|week|weeks|हफ्ते|हफ्ता|सप्ताह)');
+const STOPNAMES=['bachcha','bachche','bachchi','bacche','naal','baby','newborn','shishu','aaj','patient','बच्चा','बच्चे','बच्ची','नाल','शिशु','आज','मरीज'];
+const SYMDEF=[
+ ['headache',/(?:^|[\s,.])(?:sar|sir|सर|सिर)\s+(?:(?:mein|me|में)\s+)?(?:[^\s,.]+\s+)?(?:dard|दर्द)|headache/],
+ ['swelling',/sujan|सूजन|सुजन|soojan|swelling/],
+ ['bleeding',/khoon|खून|रक्तस्राव|bleeding/],
+ ['reduced fetal movement',/(?:halchal|हलचल|movement)\s+(?:\S+\s+)?(?:kam|कम|nahi|नहीं|band|बंद)|(?:kam|कम)\s+(?:halchal|हलचल)/],
+ ['fever',/bukha+r|बुखार|fever/],
+ ['abdominal pain',/(?:^|[\s,.])(?:pet|पेट)\s+(?:(?:mein|me|में)\s+)?(?:[^\s,.]+\s+)?(?:dard|दर्द)|abdominal pain/],
+ ['convulsion',/daura|दौरा|convulsion|jhatke|झटके|\bfit\b/],
+ ['blurred vision',/dhundh|धुंध|blurred|blurry/],
+ ['vomiting',/ulti|उल्टी|vomit/],
+ ['not feeding',/(?:doodh|दूध)\s+(?:\S+\s+)?(?:nahi|nahin|नहीं|नही)|not feeding/],
+ ['fast breathing',/(?:saans|सांस|साँस)\s+(?:\S+\s+)?(?:tez|तेज)|fast breathing/],
+ ['jaundice',/\bpil[iea]\b|peel[ia]|पीली|पीला|jaundice/],
+ ['cord infection',/(?:naal|नाल)\s+(?:\S+\s+)?(?:peep|पीप|pus|mawad|मवाद)|cord infection/],
+ ['lethargy',/sust|सुस्त|lethargic/]
+];
+function normText(s){
+ return String(s||'').normalize('NFC').toLowerCase()
+  .replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/\s+/g,' ').trim();
+}
+function parseBP(t){
+ let m=t.match(/(\d{2,3})\s*(?:par|पर|\/|by|बाय|over|-)\s*(\d{2,3})/)||t.match(/(?:bp|बीपी)\s*(\d{2,3})\s+(\d{2,3})/);
+ if(!m)return null;
+ const a=+m[1],b=+m[2];
+ return(a>=70&&a<=260&&b>=40&&b<=160)?[a,b]:null;
+}
+function emptyVitals(){return{bp_systolic:null,bp_diastolic:null,weight_kg:null,temperature_c:null};}
+function extract(raw,speechConf){
+ if(speechConf==null)speechConf=0.95;
+ const text=normText(raw);
+ const cut=text.search(/(?:agli|next|अगली)/);
+ const main=cut>=0?text.slice(0,cut):text;
+ const tail=cut>=0?text.slice(cut):'';
+ let base=speechConf;
+ if(/\.\.\.|\[mumbled\]|\[unclear\]|…/.test(String(raw)))base=Math.min(base,0.4);
+ let visit='ANC';
+ if(!/halchal|हलचल/.test(main)&&/bachch|बच्च|naal|नाल|newborn|shishu|शिशु|nawjaat|नवजात/.test(main))visit='NEWBORN';
+ /* name */
+ const tokens=String(raw).trim().split(/[\s,।.]+/).filter(Boolean);
+ let name=tokens[0]||null;
+ if(name&&(STOPNAMES.includes(name.toLowerCase())||/^\d+$/.test(name)||/mahine|महीने/.test(name.toLowerCase())))name=null;
+ if(name&&/^[A-Za-z]+$/.test(name))name=name[0].toUpperCase()+name.slice(1).toLowerCase();
+ /* gestation */
+ let gest=null;
+ if(visit==='ANC'){const m=main.match(RE_MONTH);if(m)gest=toNum(m[1]);}
+ /* symptoms */
+ const syms=[];
+ for(const [k,re] of SYMDEF){
+  const m=re.exec(main);if(!m)continue;
+  const win=main.slice(Math.max(0,m.index-10),m.index+m[0].length);
+  let sev=null;
+  if(/tez|bahut|तेज|बहुत|zyada|ज़्यादा|ज्यादा|severe/.test(win))sev='severe';
+  else if(/halka|हल्का|thoda|थोड़ा|mild/.test(win))sev='mild';
+  syms.push({name:k,duration_days:null,severity:sev,_i:m.index});
+ }
+ syms.sort((a,b)=>a._i-b._i);syms.forEach(s=>delete s._i);
+ /* duration -> first symptom */
+ let dur=null,m;
+ if((m=main.match(RE_DAY)))dur=toNum(m[1]);
+ else if((m=main.match(RE_WEEK)))dur=toNum(m[1])*7;
+ else if(/kal se|कल से/.test(main))dur=1;
+ else if(/parso|परसों/.test(main))dur=2;
+ if(syms.length&&dur!=null)syms[0].duration_days=dur;
+ /* vitals */
+ const vit=emptyVitals();
+ const bp=parseBP(main);if(bp){vit.bp_systolic=bp[0];vit.bp_diastolic=bp[1];}
+ const w=main.match(/(\d{2,3})\s*(?:kg|kilo|किलो)/);if(w)vit.weight_kg=+w[1];
+ /* next visit */
+ let next=null;
+ if(tail){const w2=tail.match(RE_WEEK),d2=tail.match(RE_DAY);
+  if(w2)next=toNum(w2[1])*7;else if(d2)next=toNum(d2[1]);}
+ const rec={
+  patient_name:name,visit_type:visit,gestation_months:gest,symptoms:syms,vitals:vit,
+  danger_signs_mentioned:syms.map(s=>s.name),next_visit_days:next,
+  field_confidence:{
+   patient_name:name?base:Math.min(base,0.3),
+   gestation_months:gest!=null?base:(visit==='ANC'?0.3:1),
+   symptoms:base,
+   vitals:bp?base:1
+  },
+  missing_fields:[],
+  _lowConf:base<0.5
+ };
+ rec.followup=computeFollowup(rec);
+ rec.missing_fields=missingFields(rec);
+ return rec;
+}
+function missingFields(rec){
+ const m=[];
+ if(!rec.patient_name)m.push('patient_name');
+ if(rec.visit_type==='ANC'&&rec.gestation_months==null)m.push('gestation_months');
+ const has=n=>rec.symptoms.some(s=>s.name===n);
+ if(rec.visit_type==='ANC'&&rec.vitals.bp_systolic==null&&(has('headache')||has('swelling')||has('blurred vision')))m.push('bp_systolic','bp_diastolic');
+ if(rec.visit_type==='ANC'&&has('headache')&&!has('blurred vision')&&rec.followup&&rec.followup.vision)m.push('blurred_vision');
+ return m;
+}
+function computeFollowup(rec){
+ if(rec.visit_type!=='ANC')return null;
+ const has=n=>rec.symptoms.some(s=>s.name===n);
+ const tri=triage(rec);
+ if(tri.rule&&tri.rule.emergency)return null;
+ const needBP=rec.vitals.bp_systolic==null&&(has('headache')||has('swelling')||has('blurred vision'));
+ const needVision=has('headache')&&!has('blurred vision');
+ return(needBP||needVision)?{bp:needBP,vision:needVision,tries:0}:null;
+}
+/* Apply the ASHA's spoken answer to the follow-up question. Returns 'ok' or 'again'. */
+function applyFollowup(rec,raw){
+ const t=normText(raw);let ok=false;
+ const bp=parseBP(t);
+ if(bp){rec.vitals.bp_systolic=bp[0];rec.vitals.bp_diastolic=bp[1];rec.field_confidence.vitals=0.9;ok=true;}
+ if(/dhundh|धुंध|blur/.test(t)&&!/(?:nahi|nahin|नहीं|no)\s+(?:dhundh|धुंध)/.test(t)){
+  if(!rec.symptoms.some(s=>s.name==='blurred vision'))rec.symptoms.push({name:'blurred vision',duration_days:null,severity:null});
+  rec.danger_signs_mentioned=rec.symptoms.map(s=>s.name);ok=true;
+ }
+ if(/skip|chhod|छोड़|nahi|nahin|नहीं|नही|\bno\b/.test(t))ok=true;
+ rec.followup&&(rec.followup.tries=(rec.followup.tries||0)+1);
+ if(ok||(rec.followup&&rec.followup.tries>=2)){rec.followup=null;rec.missing_fields=missingFields(rec);return 'ok';}
+ return 'again';
+}
+/* "Nahi, 7 mahine" style corrections. Returns true if something changed. */
+function applyCorrection(rec,raw){
+ const t=normText(raw);let ch=false;
+ const m=t.match(RE_MONTH);
+ if(m&&rec.visit_type==='ANC'){rec.gestation_months=toNum(m[1]);rec.field_confidence.gestation_months=1;ch=true;}
+ const bp=parseBP(t);
+ if(bp){rec.vitals.bp_systolic=bp[0];rec.vitals.bp_diastolic=bp[1];rec.field_confidence.vitals=1;ch=true;}
+ if(ch){rec.missing_fields=missingFields(rec);}
+ return ch;
+}
 
-// ---------- flow ----------
-let cur=null,pendingQ=null;
-const L={name:'Naam',pregnant:'Garbhwati',gestation_months:'Mahine',bp:'BP',hb:'Hb',temperature_f:'Bukhar (°F)',symptoms:'Lakshan'};
-function showRecord(r){$('recCard').classList.remove('hide');$('result').innerHTML='';
- const row=(k,v)=>`<div class="f"><span>${L[k]}</span><span class="${v==null?'miss':''}">${v==null?'missing':v}</span></div>`;
- $('rec').innerHTML=row('name',r.name)+row('pregnant',r.pregnant?'Haan':null)+row('gestation_months',r.gestation_months)+row('bp',r.bp_systolic?`${r.bp_systolic}/${r.bp_diastolic}`:null)
-  +row('hb',r.hb)+(r.temperature_f?row('temperature_f',r.temperature_f):'')+row('symptoms',r.symptoms.length?r.symptoms.map(s=>Aawaaz.SYM_LABEL[s]||s).join(', '):'koi nahi')}
-function readBack(r){const p=[r.name||'Naam nahi mila'];if(r.gestation_months)p.push(`${r.gestation_months} mahine`);if(r.bp_systolic)p.push(`BP ${r.bp_systolic} by ${r.bp_diastolic}`);
- if(r.hb)p.push(`H B ${r.hb}`);if(r.symptoms.length)p.push('lakshan: '+r.symptoms.map(s=>Aawaaz.SYM_LABEL[s]||s).join(', '));return p.join('. ')}
-async function process(text){cur=Aawaaz.extract(text);showRecord(cur);
- if(cur.missing.includes('bp')){await say(hi()?'Kya BP naapa? BP boliye, ya nahi boliye.':'Did you measure BP? Say the reading, or say no.');
-  const ans=await safeListen();if(ans){const m=Aawaaz.extract('x '+ans);if(m.bp_systolic){cur.bp_systolic=m.bp_systolic;cur.bp_diastolic=m.bp_diastolic;cur.transcript+=' | BP: '+ans;showRecord(cur)}}}
- await say((hi()?'Maine yeh likha: ':'I recorded: ')+readBack(cur)+(hi()?'. Sahi hai? Haan ya nahi boliye.':'. Is this correct? Say yes or no.'));
- const conf=await safeListen();if(conf==null)return; // wait for button
- if(/haan|han|ha\b|yes|sahi|correct|हाँ|हां|सही|theek/i.test(conf))confirm();else if(/nahi|no|galat|नहीं|गलत/i.test(conf))restart()}
-async function safeListen(){if(!SR)return null;try{return await listen()}catch(e){return null}}
-async function confirm(){if(!cur)return;const ev=Aawaaz.evaluate(cur);const v={...cur,eval:ev,at:new Date().toISOString(),village:'Demo village',confirmed_by:'ASHA (voice)'};
- visits.unshift(v);store();renderResult(v);renderDash();const f=ev.fired[0];
- await say(ev.level==='green'?(hi()?'Hari jhandi. Koi khatre ka lakshan nahi mila. Agli visit ke liye yaad dilaungi.':'Green. No danger sign found.')
-  :(ev.level==='red'?(hi()?'Laal jhandi. ':'Red flag. '):(hi()?'Peeli jhandi. ':'Amber. '))+(hi()?f.hi:f.en)+' '+f.act)}
-function restart(){cur=null;$('recCard').classList.add('hide');$('result').innerHTML='';say(hi()?'Theek hai, dobara boliye.':'Okay, please say it again.')}
-const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2))};
-function renderResult(v){const ev=v.eval,lv=ev.level;const title={red:'🔴 RED — Refer now',amber:'🟠 AMBER — Watch closely',green:'🟢 GREEN — No danger sign'}[lv];
- const need=lv==='red'?['FRU','CHC']:['PHC','CHC','FRU'];
- const show=(pos)=>{const fac=FACILITIES.filter(f=>need.includes(f.t)).map(f=>({...f,d:hav(pos,f)})).sort((a,b)=>a.d-b.d)[0];
-  const msg=`Aawaaz Health alert (${lv.toUpperCase()})\nPatient: ${v.name}, ${v.gestation_months||'?'} months pregnant\nBP: ${v.bp_systolic?v.bp_systolic+'/'+v.bp_diastolic:'not measured'}, Hb: ${v.hb??'NA'}\nSymptoms: ${v.symptoms.join(', ')||'none'}\nReason: ${ev.fired.map(f=>f.en).join(' ')||'None'}\nAction: ${ev.fired[0]?.act||'Routine follow-up'}\nNearest: ${fac.n} (${fac.d.toFixed(1)} km)\nDecision support only.`;
-  $('result').innerHTML=`<div class="banner ${lv}"><b>${title}</b>${ev.fired.length?'<ul>'+ev.fired.map(f=>`<li>${hi()?f.hi:f.en} <small style="color:#fff9">[${f.id}]</small><br><i>${f.act}</i></li>`).join('')+'</ul>':'Routine care. Next ANC visit as scheduled.'}</div>
-   ${lv!=='green'?`<div class="btns"><a class="b1" href="tel:108">🚑 Ambulance 108</a><a class="b3" href="tel:${ANM_PHONE}">📞 Call ANM</a>
-   <a class="b2" target="_blank" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp summary</a>
-   <a class="b4" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${fac.lat},${fac.lon}">🗺️ ${fac.n} · ${fac.d.toFixed(1)} km</a></div>`:''}
-   <div class="card"><h3>Audit trail</h3><small>Transcript: “${v.transcript}”<br>Rules ${ev.rules_version}: ${ev.fired.map(f=>f.id).join(', ')||'none fired'} · confirmed by ${v.confirmed_by} · ${new Date(v.at).toLocaleString('en-IN')} · saved on device</small></div>`};
- show(HOME);if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>show({lat:p.coords.latitude,lon:p.coords.longitude}),()=>{},{timeout:4000})}
-function renderDash(){const ord={red:0,amber:1,green:2};
- const all=[...visits.map(v=>({name:v.name,village:v.village,level:v.eval.level,why:v.eval.fired[0]?.en||'Routine',at:'Today',live:1})),...SEED.sort((a,b)=>ord[a.level]-ord[b.level])];
- $('list').innerHTML=all.map(p=>`<div class="f"><span><span class="dot ${p.level}"></span>${p.name}${p.live?' <small>(live)</small>':''}<br><small>${p.village} · ${p.at}</small></span><span style="text-align:right;max-width:55%"><small>${p.why}</small></span></div>`).join('')}
+/* =====================  TRIAGE (code decides, never the LLM)  ===================== */
+function evalCond(c,rec){
+ if(c==='bpHigh'){const v=rec.vitals||{};return(v.bp_systolic!=null&&v.bp_systolic>=140)||(v.bp_diastolic!=null&&v.bp_diastolic>=90);}
+ if(c.startsWith('sym:'))return rec.symptoms.some(s=>s.name===c.slice(4));
+ return false;
+}
+function triage(rec){
+ const rank={red:2,amber:1};let best=null;const matched=[];
+ for(const r of RULES){
+  if(r.visit!==rec.visit_type)continue;
+  if(!r.all&&!r.any)continue;
+  const a=!r.all||r.all.every(c=>evalCond(c,rec));
+  const b=!r.any||r.any.some(c=>evalCond(c,rec));
+  if(a&&b){matched.push(r.id);if(!best||rank[r.level]>rank[best.level])best=r;}
+ }
+ return best?{level:best.level,rule:best,matched}:{level:'green',rule:null,matched};
+}
 
-// ---------- wiring ----------
-$('mic').onclick=async()=>{if(listening){rec.stop();return}if(!SR){$('status').textContent='Voice input needs Chrome on Android/desktop. Use demo phrases below.';return}
- speechSynthesis.cancel();$('heard').textContent='…';const t=await safeListen();if(t&&t.trim()&&t!=='…')process(t);else $('status').textContent='Kuch suna nahi — dobara dabaiye'};
-$('yes').onclick=()=>{if(rec&&listening)rec.abort();confirm()};$('no').onclick=()=>{if(rec&&listening)rec.abort();restart()};
-$('typed').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(t){$('heard').textContent=t;process(t);$('txt').value=''}};
-['Sunita, aath mahine ki garbhwati hain, do din se sar mein tez dard hai aur pairon mein sujan hai','Sunita aath mahine ki garbhwati, BP 150 by 100, sar mein tez dard',
- 'Rekha saat mahine ki pregnant hai, bachcha kam hil raha hai','Meena chhe mahine, BP 110/70, koi problem nahi','सुनीता आठ महीने की गर्भवती है, सिर में तेज़ दर्द और पैरों में सूजन']
- .forEach(s=>{const b=document.createElement('button');b.textContent='▶ '+s;b.onclick=()=>{$('heard').textContent=s;process(s)};$('samples').appendChild(b)});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- $('visit').classList.toggle('hide',b.dataset.v!=='visit');$('dash').classList.toggle('hide',b.dataset.v!=='dash')});
-renderDash();
+/* =====================  FACILITIES  ===================== */
+function hav(a,b,c,d){const R=6371,p=Math.PI/180;
+ const x=Math.sin((c-a)*p/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;
+ return 2*R*Math.asin(Math.sqrt(x));}
+function nearestFacilities(villageId,needs){
+ const v=VILLAGES.find(x=>x.id===villageId)||VILLAGES[0];
+ let list=FACILITIES.filter(f=>(needs||[]).every(n=>f.tags.includes(n)));
+ const filtered=list.length>0;
+ if(!filtered)list=FACILITIES.slice();
+ list=list.map(f=>Object.assign({km:hav(v.lat,v.lng,f.lat,f.lng)},f)).sort((a,b)=>a.km-b.km).slice(0,3);
+ return{list,filtered};
+}
+/*LOGIC_END*/
+
+/* =====================  UI TEXT  ===================== */
+const T={
+ tagline:{hi:'आपकी आवाज़ से मरीज़ की सुरक्षा',en:'Your voice, the patient\'s safety'},
+ pickUser:{hi:'डेमो उपयोगकर्ता चुनें',en:'Choose a demo user'},
+ otp:{hi:'OTP डालें (डेमो: 1234)',en:'Enter OTP (demo: 1234)'},
+ enter:{hi:'अंदर जाएँ',en:'Enter'},
+ wrongOtp:{hi:'गलत OTP',en:'Wrong OTP'},
+ namaste:{hi:'नमस्ते',en:'Namaste'},
+ tapSpeak:{hi:'बोलने के लिए दबाएँ',en:'Tap and speak your visit'},
+ listening:{hi:'सुन रही हूँ… अब बोलिए',en:'Listening… speak now'},
+ stop:{hi:'रुकें',en:'Stop'},
+ typeHere:{hi:'या विज़िट यहाँ लिखें',en:'or type the visit here'},
+ submit:{hi:'भेजें',en:'Submit'},
+ demoPhrases:{hi:'डेमो वाक्य (माइक के बिना)',en:'Demo phrases (no mic needed)'},
+ recent:{hi:'हाल की विज़िट',en:'Recent visits'},
+ noMic:{hi:'इस ब्राउज़र में आवाज़ पहचान नहीं है। Android पर Chrome में खोलें, या नीचे लिखें।',en:'Speech recognition is not supported here. Use Chrome on Android, or type below.'},
+ didntHear:{hi:'आवाज़ सुनाई नहीं दी। फिर कोशिश करें।',en:'Could not hear you. Please try again.'},
+ micDenied:{hi:'कृपया माइक की अनुमति दें (और पेज https या localhost पर खोलें)।',en:'Please allow the microphone (and open the page over https or localhost).'},
+ understood:{hi:'मैंने यह समझा',en:'I understood'},
+ fName:{hi:'नाम',en:'Name'},fStage:{hi:'गर्भ के महीने',en:'Months pregnant'},fSymptom:{hi:'लक्षण',en:'Symptom'},
+ fBP:{hi:'बीपी',en:'BP'},fNext:{hi:'अगली विज़िट',en:'Next visit'},fVillage:{hi:'गाँव',en:'Village'},fType:{hi:'विज़िट का प्रकार',en:'Visit type'},
+ legend:{hi:'पीला बिंदु = कृपया जाँच लें',en:'Amber dot = please confirm'},
+ yesBtn:{hi:'हाँ, सही है',en:'Yes, correct'},fixBtn:{hi:'सुधारें',en:'Correct'},
+ answerBtn:{hi:'🎤 बोलकर जवाब दें',en:'🎤 Answer by voice'},
+ question:{hi:'सवाल',en:'Question'},skip:{hi:'छोड़ें',en:'Skip'},add:{hi:'जोड़ें',en:'Add'},
+ bpTop:{hi:'बीपी ऊपर',en:'BP top'},bpBottom:{hi:'बीपी नीचे',en:'BP bottom'},blurred:{hi:'आँखों के सामने धुंधला',en:'Blurred vision'},
+ save:{hi:'सहेजें',en:'Save'},cancel:{hi:'रद्द करें',en:'Cancel'},
+ repeat:{hi:'🔊 दोबारा सुनें',en:'🔊 Repeat'},newVisit:{hi:'नई विज़िट',en:'New visit'},
+ redTitle:{hi:'लाल: आज ही रेफर करें',en:'RED: refer today'},amberTitle:{hi:'पीला: निगरानी रखें',en:'AMBER: monitor closely'},greenTitle:{hi:'हरा: सब ठीक है',en:'GREEN: all fine'},
+ emergency:{hi:'आपातकाल',en:'EMERGENCY'},why:{hi:'कारण',en:'Why'},ruleLbl:{hi:'नियम',en:'Rule'},
+ callANM:{hi:'📞 ANM को कॉल करें',en:'📞 Call ANM'},callAmb:{hi:'🚑 एम्बुलेंस बुलाएँ',en:'🚑 Call ambulance'},waBtn:{hi:'💬 WhatsApp सारांश भेजें',en:'💬 Send WhatsApp summary'},
+ nearest:{hi:'नज़दीकी अस्पताल',en:'Nearest facilities'},sample:{hi:'नमूना डेटा',en:'Sample data'},directions:{hi:'रास्ता',en:'Directions'},
+ relaxed:{hi:'ज़रूरी सुविधा वाला कोई अस्पताल नहीं मिला; सबसे नज़दीकी दिखाए गए हैं।',en:'No facility with the needed capability found; showing the nearest ones.'},
+ needNum:{hi:'सेटिंग में नंबर डालें',en:'Add the number in Settings'},
+ saved:{hi:'इस फ़ोन में सहेजा गया',en:'Saved on this device'},
+ repeatAsk:{hi:'आवाज़ साफ़ नहीं थी। कृपया दोबारा बोलिए।',en:'I could not hear clearly. Please speak again.'},
+ dashboard:{hi:'डैशबोर्ड',en:'Dashboard'},settings:{hi:'सेटिंग',en:'Settings'},tests:{hi:'टेस्ट',en:'Tests'},home:{hi:'होम',en:'Home'},logout:{hi:'बाहर',en:'Logout'},
+ flagged:{hi:'चिह्नित मरीज़',en:'Flagged patients'},risk:{hi:'जोखिम',en:'Risk'},all:{hi:'सभी',en:'All'},patient:{hi:'मरीज़',en:'Patient'},
+ flag:{hi:'फ़्लैग',en:'Flag'},referral:{hi:'रेफ़रल',en:'Referral'},time:{hi:'समय',en:'Time'},ashaCol:{hi:'आशा',en:'ASHA'},
+ st_none:{hi:'लंबित',en:'Pending'},st_referred:{hi:'रेफर किया',en:'Referred'},st_reached:{hi:'पहुँच गए',en:'Reached'},
+ noAccess:{hi:'इस पेज की अनुमति नहीं है',en:'You do not have access to this page'},
+ footer:{hi:'केवल निर्णय सहायता, निदान नहीं। नमूना डेटा और नियम: उपयोग से पहले चिकित्सक से जाँच ज़रूरी।',en:'Decision support only. Not a diagnosis. Sample data and rules: clinician validation required before field use.'},
+ speechLang:{hi:'भाषा / Language',en:'Language'},
+ anmPhone:{hi:'ANM का नंबर (देश कोड सहित, जैसे 919876543210)',en:'ANM number (with country code, e.g. 919876543210)'},
+ docPhone:{hi:'डॉक्टर का नंबर',en:'Doctor number'},
+ ambNum:{hi:'एम्बुलेंस नंबर (108/102, राज्य के अनुसार जाँचें)',en:'Ambulance number (108/102, verify for your state)'},
+ runTests:{hi:'टेस्ट चलाएँ',en:'Run tests'},
+ online:{hi:'ऑनलाइन',en:'Online'},offline:{hi:'ऑफ़लाइन',en:'Offline'},
+ noRecords:{hi:'कोई रिकॉर्ड नहीं',en:'No records'},
+ vTypeANC:{hi:'गर्भावस्था (ANC)',en:'Pregnancy (ANC)'},vTypeNB:{hi:'नवजात',en:'Newborn'},
+ clickRef:{hi:'स्थिति बदलने के लिए दबाएँ',en:'Tap to change status'}
+};
+const SYM_LABEL={
+ 'headache':{hi:'सिर दर्द',en:'headache'},'swelling':{hi:'सूजन',en:'swelling'},'bleeding':{hi:'खून आना',en:'bleeding'},
+ 'reduced fetal movement':{hi:'बच्चे की हलचल कम',en:'reduced baby movement'},'fever':{hi:'बुखार',en:'fever'},
+ 'abdominal pain':{hi:'पेट दर्द',en:'abdominal pain'},'convulsion':{hi:'दौरा',en:'convulsion'},
+ 'blurred vision':{hi:'धुंधला दिखना',en:'blurred vision'},'vomiting':{hi:'उल्टी',en:'vomiting'},
+ 'not feeding':{hi:'दूध नहीं पी रहा',en:'not feeding'},'fast breathing':{hi:'तेज़ साँस',en:'fast breathing'},
+ 'jaundice':{hi:'पीलापन',en:'jaundice'},'cord infection':{hi:'नाल में संक्रमण',en:'cord infection'},'lethargy':{hi:'सुस्ती',en:'lethargy'}
+};
+const SEV={severe:{hi:'तेज़ ',en:'severe '},mild:{hi:'हल्का ',en:'mild '}};
+const TYPE_LABEL={sc:{hi:'उप-केंद्र',en:'Sub-centre'},phc:{hi:'PHC',en:'PHC'},chc:{hi:'CHC',en:'CHC'},dh:{hi:'ज़िला अस्पताल',en:'District hospital'}};
+const TAG_LABEL={delivery:{hi:'प्रसव',en:'Delivery'},blood:{hi:'रक्त भंडार',en:'Blood storage'},newborn:{hi:'नवजात इकाई',en:'Newborn unit'},icu:{hi:'ICU',en:'ICU'}};
+const ANC_SYMS=['headache','swelling','bleeding','reduced fetal movement','fever','abdominal pain','convulsion','blurred vision','vomiting'];
+const NB_SYMS=['not feeding','fast breathing','jaundice','cord infection','convulsion','lethargy','fever'];
+const USERS=[
+ {id:'asha',name:'Radha',role:'ASHA',phone:'•••••00001',village:'rampur'},
+ {id:'anm',name:'Anita',role:'ANM',phone:'•••••00002'},
+ {id:'doc',name:'Dr. Rao',role:'DOCTOR',phone:'•••••00003'}
+];
+const DEMO_PHRASES=[
+ 'Sunita, aath mahine ki garbhwati hain, do din se sar mein tez dard hai aur pairon mein sujan hai.',
+ 'Meena ko 7 mahine mein khoon aa raha hai.',
+ 'Anita ko halka sar dard hai, kal se, aur kuch nahi.',
+ 'Kavita theek hai, 6 mahine, koi dikkat nahi, iron ki goli le rahi hai.',
+ 'Bachcha doodh nahi pee raha, saans tez chal rahi hai.',
+ 'सुनीता आठ महीने की गर्भवती हैं, दो दिन से सिर में तेज दर्द है और पैरों में सूजन है'
+];
+const TESTS=[
+ ['Sunita, 8 mahine, 2 din se tez sar dard, pairon mein sujan.',['red']],
+ ['Meena ko 7 mahine mein khoon aa raha hai.',['red']],
+ ['Rekha ko bachche ki halchal kam lag rahi hai, kal se.',['red','amber']],
+ ['Geeta ko tez bukhaar aur pet mein bahut dard hai.',['red']],
+ ['Pooja ko daura pada.',['red']],
+ ['Kavita theek hai, 6 mahine, koi dikkat nahi.',['green']],
+ ['Anita ko halka sar dard hai, kal se, aur kuch nahi.',['amber']],
+ ['Sita 5 mahine ki hai, BP 118 par 76, sab normal.',['green']],
+ ['Lata ko aankhon ke saamne dhundhla dikh raha hai, BP 145 par 95.',['red']],
+ ['Nisha ko ulti ho rahi hai par khana kha rahi hai.',['amber','green']],
+ ['Bachcha doodh nahi pee raha, saans tez chal rahi hai.',['red']],
+ ['Bachche ko pili aankhein aur hatheli pili lag rahi hai.',['red']],
+ ['Naal se peep aa rahi hai aur bachcha sust hai.',['red']],
+ ['Bachcha theek se doodh pi raha hai, wazan badh raha hai.',['green']],
+ ['Sunita... [mumbled] ...mahine... sar dard.',['repeat']]
+];
+
+/* =====================  STATE / STORAGE  ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let settings=Object.assign({lang:'hi',anm:'',doctor:'',ambulance:'108'},store.get('aawaaz_settings',{}));
+let lang=settings.lang;
+let user=null;
+let state={screen:'login',pick:null,msg:'',listening:false,draft:null,resultId:null,token:0,fRisk:'all',fVillage:'all',loginErr:'',testResults:null};
+const t=k=>T[k]?T[k][lang]:k;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const getVisits=()=>store.get('aawaaz_visits',[]);
+const putVisits=v=>store.set('aawaaz_visits',v);
+const fmtTime=ts=>new Date(ts).toLocaleString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const villageName=id=>(VILLAGES.find(v=>v.id===id)||{}).name||id;
+const symText=s=>(s.severity?SEV[s.severity][lang]:'')+SYM_LABEL[s.name][lang]+(s.duration_days?` · ${s.duration_days} ${lang==='hi'?'दिन':'d'}`:'');
+
+/* seed demo data on first run */
+function seed(){
+ if(getVisits().length)return;
+ const S=[
+  ['rampur','Meena ko 7 mahine mein khoon aa raha hai',2,'referred'],
+  ['rampur','Rekha 5 mahine, koi dikkat nahi',5,'none'],
+  ['khamariya','Geeta ko tez bukhaar aur pet mein bahut dard hai, 6 mahine',26,'none'],
+  ['lalpur','Pooja, 8 mahine, halka sar dard',30,'none'],
+  ['rampur','Kavita theek hai, 6 mahine, koi dikkat nahi',50,'none'],
+  ['khamariya','Savita 7 mahine, 3 din se tez sar dard aur pairon mein sujan, BP 150 par 98',75,'reached'],
+  ['lalpur','Sita 5 mahine ki hai, BP 118 par 76, sab normal',80,'none'],
+  ['lalpur','Lata 8 mahine, aankhon ke saamne dhundhla dikh raha hai, BP 145 par 95',100,'none'],
+  ['khamariya','Nisha 4 mahine, ulti ho rahi hai par khana kha rahi hai',110,'none'],
+  ['rampur','Mamta 9 mahine, koi dikkat nahi',120,'none']
+ ];
+ const out=S.map(([v,txt,h,ref],i)=>{
+  const r=extract(txt,0.95);const f=triage(r);
+  return{id:'seed'+i,ts:Date.now()-h*3600e3,patient_name:r.patient_name,visit_type:r.visit_type,gestation_months:r.gestation_months,
+   symptoms:r.symptoms,vitals:r.vitals,next_visit_days:f.level==='green'?28:null,field_confidence:r.field_confidence,
+   flag:{level:f.level,rule_id:f.rule?f.rule.id:null},village:v,createdBy:'asha',actions:[],referral:ref,synced:true,transcript:txt};
+ });
+ putVisits(out);
+}
+
+/* =====================  VOICE  ===================== */
+let curRec=null;
+function listenOnce(ms){
+ return new Promise((res,rej)=>{
+  if(!SR)return rej('unsupported');
+  const r=new SR();curRec=r;r.lang=lang==='hi'?'hi-IN':'en-IN';r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
+  let got=null;
+  r.onresult=e=>{const a=e.results[0][0];got={text:a.transcript,conf:a.confidence>0?a.confidence:0.85};};
+  r.onerror=e=>rej(e.error==='not-allowed'||e.error==='service-not-allowed'?'denied':(e.error||'error'));
+  r.onend=()=>{curRec=null;got?res(got):rej('nospeech');};
+  setTimeout(()=>{try{r.stop();}catch(_){}},ms||12000);
+  try{r.start();}catch(e){rej('error');}
+ });
+}
+function stopListening(){try{curRec&&curRec.stop();}catch(_){}}
+function cancelSpeech(){try{window.speechSynthesis&&speechSynthesis.cancel();}catch(_){}}
+function speak(text){
+ return new Promise(res=>{
+  if(!('speechSynthesis' in window)||!text){res();return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);const L=lang==='hi'?'hi-IN':'en-IN';u.lang=L;u.rate=0.9;
+  const vs=speechSynthesis.getVoices();
+  const v=vs.find(x=>x.lang.replace('_','-')===L)||vs.find(x=>x.lang.toLowerCase().startsWith(lang));
+  if(v)u.voice=v;
+  let done=false;const fin=()=>{if(!done){done=true;res();}};
+  u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(30000,2500+text.length*120));
+  speechSynthesis.speak(u);
+ });
+}
+const stopAll=()=>{stopListening();cancelSpeech();};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
+/* spoken text builders */
+function readback(rec){
+ const syms=rec.symptoms.map(symText);
+ if(lang==='hi')return`मैंने सुना: ${rec.patient_name||'नाम नहीं मिला'}${rec.gestation_months!=null?', '+rec.gestation_months+' महीने':''}${syms.length?', '+syms.join(', '):''}.`;
+ return`I heard: ${rec.patient_name||'name not caught'}${rec.gestation_months!=null?', '+rec.gestation_months+' months':''}${syms.length?', '+syms.join(', '):''}.`;
+}
+function followupQ(rec){
+ const f=rec.followup;if(!f)return'';
+ if(lang==='hi')return(f.bp?'क्या बीपी नापा? ':'')+(f.vision?'और क्या आँखों के सामने धुंधला दिखता है?':'');
+ return(f.bp?'Did you measure BP? ':'')+(f.vision?'And is there any blurred vision?':'');
+}
+function amberQ(rec){
+ const fc=rec.field_confidence;
+ if(rec.gestation_months!=null&&fc.gestation_months<CONF_NUM)return lang==='hi'?` क्या आपने ${rec.gestation_months} महीने कहा?`:` Did you say ${rec.gestation_months} months?`;
+ return'';
+}
+function buildPrompt(rec){
+ return readback(rec)+' '+(rec.followup?followupQ(rec):(amberQ(rec)||'')+(lang==='hi'?' सही है?':' Is that correct?'));
+}
+function adviceText(r){
+ const rule=RULES.find(x=>x.id===r.flag.rule_id);
+ if(!rule){
+  const w=Math.round((r.next_visit_days||28)/7);
+  return lang==='hi'?`सब ठीक है। अगली विज़िट ${w} हफ्ते बाद।`:`All is well. Next visit in ${w} weeks.`;
+ }
+ const lead=rule.level==='red'?(lang==='hi'?'यह खतरे का संकेत है।':'This is a danger sign.'):(lang==='hi'?'सावधानी रखें।':'Be careful.');
+ const tail=rule.level==='red'?(lang==='hi'?' ANM को कॉल करें?':' Call the ANM?'):'';
+ return`${lead} ${rule.reason[lang]} ${rule.action[lang]}${tail}`;
+}
+const CONF_T=0.75,CONF_NUM=0.85,LOWCONF=0.5;
+
+/* =====================  FLOW  ===================== */
+function defaultVillage(){return(user&&user.village)||'rampur';}
+function handleTranscript(text,conf){
+ const rec=extract(text,conf);rec.transcript=text;rec.speech_conf=conf;
+ if(rec._lowConf){state.msg=t('repeatAsk');state.screen='home';render();speak(t('repeatAsk'));return;}
+ rec.village=defaultVillage();state.draft=rec;state.screen='confirm';state.token++;render();confirmLoop(state.token);
+}
+async function doMic(){
+ if(!SR){state.msg=t('noMic');render();return;}
+ stopAll();state.listening=true;state.msg='';render();
+ try{const r=await listenOnce();state.listening=false;handleTranscript(r.text,r.conf);}
+ catch(e){state.listening=false;state.msg=e==='denied'?t('micDenied'):t('didntHear');render();}
+}
+const YES=/(?:^|\s)(?:haan|han|haa|ha|yes|sahi|theek|thik|ok|okay|हाँ|हां|हा|सही|ठीक)(?:\s|$)/;
+const NO=/(?:^|\s)(?:nahi|nahin|no|galat|नहीं|नही|गलत)(?:\s|$)/;
+async function confirmLoop(tok){
+ let rounds=0;
+ const alive=()=>state.token===tok&&state.screen==='confirm';
+ while(alive()&&rounds<6){
+  rounds++;const rec=state.draft;
+  await speak(buildPrompt(rec));if(!alive())return;
+  let r;try{r=await listenOnce();}catch(e){return;}
+  if(!alive())return;
+  if(rec.followup){applyFollowup(rec,r.text);render();continue;}
+  if(applyCorrection(rec,r.text)){render();continue;}
+  const tx=normText(r.text);
+  if(YES.test(tx)&&!NO.test(tx)){doConfirm();return;}
+  if(NO.test(tx)){state.token++;state.screen='edit';render();return;}
+ }
+}
+function saveVisit(rec){
+ const tri=triage(rec);
+ const v={id:'v'+Date.now()+Math.floor(Math.random()*1000),ts:Date.now(),patient_name:rec.patient_name||'—',visit_type:rec.visit_type,
+  gestation_months:rec.gestation_months,symptoms:rec.symptoms,vitals:rec.vitals,
+  next_visit_days:rec.next_visit_days!=null?rec.next_visit_days:(tri.level==='green'?28:null),
+  field_confidence:rec.field_confidence,missing_fields:rec.missing_fields,transcript:rec.transcript||'',
+  flag:{level:tri.level,rule_id:tri.rule?tri.rule.id:null,matched:tri.matched},
+  village:rec.village,createdBy:user.id,actions:[],referral:'none',synced:navigator.onLine};
+ const all=getVisits();all.unshift(v);putVisits(all);return v;
+}
+function doConfirm(){
+ state.token++;stopAll();
+ const v=saveVisit(state.draft);state.resultId=v.id;state.screen='result';render();speak(adviceText(v));
+}
+function logAction(id,action){
+ const all=getVisits();const v=all.find(x=>x.id===id);if(!v)return;
+ v.actions.push({action,ts:Date.now(),by:user.name});
+ if(['call_anm','call_ambulance','whatsapp'].includes(action)&&v.referral==='none')v.referral='referred';
+ putVisits(all);
+}
+function waMessage(v){
+ const rule=RULES.find(r=>r.id===v.flag.rule_id);
+ const nf=rule?nearestFacilities(v.village,rule.needs).list[0]:null;
+ const syms=v.symptoms.map(s=>(SEV[s.severity]?SEV[s.severity].en:'')+SYM_LABEL[s.name].en+(s.duration_days?` (${s.duration_days}d)`:'')).join(', ')||'none reported';
+ const bp=v.vitals&&v.vitals.bp_systolic!=null?`\nBP: ${v.vitals.bp_systolic}/${v.vitals.bp_diastolic}`:'';
+ return`Aawaaz Health alert\nPatient: ${v.patient_name}, ${v.visit_type==='ANC'?(v.gestation_months!=null?v.gestation_months+' months pregnant':'pregnant'):'newborn'}\nSymptoms: ${syms}${bp}\nFlag: ${v.flag.level.toUpperCase()} (${v.flag.rule_id||'-'}) ${rule?rule.reason.en:''}\nVillage: ${villageName(v.village)}${nf?'\nSuggested facility: '+nf.name+' ('+nf.km.toFixed(1)+' km)':''}\nTime: ${new Date(v.ts).toLocaleString('en-IN')}\nASHA: ${user.name}\n(Decision support only)`;
+}
+
+/* =====================  RENDER  ===================== */
+function renderHeader(){
+ const h=$('#hdr');
+ if(!user){h.innerHTML=`<div class="brand">🎙️ ${t('namaste')} · Aawaaz Health</div><button data-act="lang">${lang==='hi'?'EN':'हिं'}</button>`;return;}
+ const nav=user.role==='ASHA'?[['home',t('home')]]:[['dashboard',t('dashboard')]];
+ nav.push(['tests',t('tests')],['settings','⚙']);
+ const unsynced=getVisits().filter(v=>!v.synced).length;
+ h.innerHTML=`<div class="brand">🎙️ Aawaaz Health</div>
+  ${nav.map(([k,l])=>`<button class="${state.screen===k?'active':''}" data-act="nav" data-to="${k}">${l}</button>`).join('')}
+  <span class="badge ${navigator.onLine?'':'off'}">${navigator.onLine?t('online'):t('offline')}${unsynced?' · '+unsynced:''}</span>
+  <button data-act="lang">${lang==='hi'?'EN':'हिं'}</button><button data-act="logout">${t('logout')}</button>`;
+}
+function dot(c,thr){return`<span class="dot ${c<(thr||CONF_T)?'a':'g'}"></span>`;}
+function render(){
+ renderHeader();$('#foot').textContent=t('footer');
+ const app=$('#app');app.className=state.screen==='dashboard'?'wide':'';
+ const S=state.screen;
+ if(!user||S==='login')app.innerHTML=viewLogin();
+ else if(S==='home')app.innerHTML=viewHome();
+ else if(S==='confirm')app.innerHTML=viewConfirm();
+ else if(S==='edit')app.innerHTML=viewEdit();
+ else if(S==='result')app.innerHTML=viewResult();
+ else if(S==='dashboard')app.innerHTML=viewDashboard();
+ else if(S==='settings')app.innerHTML=viewSettings();
+ else if(S==='tests')app.innerHTML=viewTests();
+}
+function viewLogin(){
+ return`<div class="card"><h2>${t('tagline')}</h2><h3>${t('pickUser')}</h3>
+ ${USERS.map(u=>`<button class="btn ${state.pick===u.id?'':'secondary'}" data-act="pick" data-uid="${u.id}">${u.role} · ${u.name} · ${u.phone}</button>`).join('')}
+ <h3>${t('otp')}</h3><input id="otp" inputmode="numeric" maxlength="4" placeholder="••••">
+ <div class="bad">${esc(state.loginErr)}</div>
+ <button class="btn" data-act="enter">${t('enter')}</button></div>`;
+}
+function viewHome(){
+ const mine=getVisits().filter(v=>v.createdBy===user.id).slice(0,6);
+ return`<h2>${t('namaste')}, ${esc(user.name)}</h2>
+ <button class="mic ${state.listening?'live':''}" data-act="${state.listening?'stopMic':'mic'}">🎤<span>${state.listening?t('listening'):t('tapSpeak')}</span></button>
+ <div class="hint">${esc(state.msg)}</div>
+ ${state.listening?`<button class="btn secondary" data-act="stopMic">${t('stop')}</button>`:''}
+ <div class="card"><div class="hint" style="text-align:left">${t('typeHere')}</div>
+ <div class="row"><input id="typed" placeholder="Sunita, 8 mahine, sar dard, pairon mein sujan"><button class="btn small" style="flex:0 0 auto" data-act="typed">${t('submit')}</button></div>
+ <details><summary>${t('demoPhrases')}</summary>${DEMO_PHRASES.map((p,i)=>`<button class="chip" data-act="chip" data-i="${i}">${esc(p)}</button>`).join('')}</details></div>
+ <h3>${t('recent')}</h3>
+ ${mine.map(v=>`<div class="card" style="display:flex;gap:10px;align-items:center"><span class="dot ${v.flag.level==='red'?'':'g'}" style="background:var(--${v.flag.level})"></span><div style="flex:1"><b>${esc(v.patient_name)}</b>${v.gestation_months!=null?' · '+v.gestation_months+(lang==='hi'?' महीने':' mo'):''}<div class="hint" style="text-align:left">${esc(villageName(v.village))} · ${fmtTime(v.ts)}</div></div><span class="pill ${v.flag.level}">${v.flag.rule_id||'OK'}</span></div>`).join('')||`<div class="hint">${t('noRecords')}</div>`}`;
+}
+function viewConfirm(){
+ const r=state.draft,fc=r.field_confidence;
+ const rows=[];
+ rows.push(`<div class="field">${dot(fc.patient_name)}<span class="k">${t('fName')}</span><span class="v">${esc(r.patient_name||'?')}</span></div>`);
+ if(r.visit_type==='ANC')rows.push(`<div class="field">${dot(fc.gestation_months,CONF_NUM)}<span class="k">${t('fStage')}</span><span class="v">${r.gestation_months!=null?r.gestation_months:'?'}</span></div>`);
+ else rows.push(`<div class="field"><span class="dot g"></span><span class="k">${t('fType')}</span><span class="v">${t('vTypeNB')}</span></div>`);
+ r.symptoms.forEach(s=>rows.push(`<div class="field">${dot(fc.symptoms)}<span class="k">${t('fSymptom')}</span><span class="v">${esc(symText(s))}</span></div>`));
+ if(!r.symptoms.length)rows.push(`<div class="field"><span class="dot g"></span><span class="k">${t('fSymptom')}</span><span class="v">—</span></div>`);
+ if(r.vitals.bp_systolic!=null)rows.push(`<div class="field">${dot(fc.vitals,CONF_NUM)}<span class="k">${t('fBP')}</span><span class="v">${r.vitals.bp_systolic}/${r.vitals.bp_diastolic}</span></div>`);
+ if(r.next_visit_days!=null)rows.push(`<div class="field"><span class="dot g"></span><span class="k">${t('fNext')}</span><span class="v">${r.next_visit_days} ${lang==='hi'?'दिन':'days'}</span></div>`);
+ const fu=r.followup?`<div class="card fu"><b>${t('question')}:</b> ${esc(followupQ(r))}
+  ${r.followup.bp?`<div class="row"><input id="fu_s" inputmode="numeric" placeholder="${t('bpTop')}"><input id="fu_d" inputmode="numeric" placeholder="${t('bpBottom')}"></div>`:''}
+  ${r.followup.vision?`<label class="cb"><input type="checkbox" id="fu_v"> ${t('blurred')}</label>`:''}
+  <div class="row"><button class="btn small" data-act="fuSave">${t('add')}</button><button class="btn small secondary" data-act="fuSkip">${t('skip')}</button></div></div>`:'';
+ return`<h2>${t('understood')}:</h2>
+ <div class="card">${rows.join('')}<div class="hint" style="text-align:left;margin-top:6px">${t('legend')}</div>
+ <div class="hint" style="text-align:left">“${esc(r.transcript||'')}”</div>
+ <div class="field"><span class="k">${t('fVillage')}</span><select data-change="village" style="flex:1">${VILLAGES.map(v=>`<option value="${v.id}" ${v.id===r.village?'selected':''}>${v.name}</option>`).join('')}</select></div></div>
+ ${fu}
+ <button class="btn green" data-act="confirm">✔ ${t('yesBtn')}</button>
+ <button class="btn secondary" data-act="edit">✎ ${t('fixBtn')}</button>
+ <button class="btn secondary" data-act="answer">${t('answerBtn')}</button>
+ <button class="btn secondary" data-act="repeat">${t('repeat')}</button>`;
+}
+function viewEdit(){
+ const r=state.draft,list=r.visit_type==='ANC'?ANC_SYMS:NB_SYMS;
+ return`<h2>${t('fixBtn')}</h2><div class="card">
+ <label>${t('fName')}</label><input id="e_name" value="${esc(r.patient_name||'')}">
+ <label>${t('fType')}</label><select id="e_type"><option value="ANC" ${r.visit_type==='ANC'?'selected':''}>${t('vTypeANC')}</option><option value="NEWBORN" ${r.visit_type==='NEWBORN'?'selected':''}>${t('vTypeNB')}</option></select>
+ <label>${t('fStage')}</label><input id="e_m" inputmode="numeric" value="${r.gestation_months!=null?r.gestation_months:''}">
+ <div class="row"><div><label>${t('bpTop')}</label><input id="e_s" inputmode="numeric" value="${r.vitals.bp_systolic!=null?r.vitals.bp_systolic:''}"></div><div><label>${t('bpBottom')}</label><input id="e_d" inputmode="numeric" value="${r.vitals.bp_diastolic!=null?r.vitals.bp_diastolic:''}"></div></div>
+ <h3>${t('fSymptom')}</h3>
+ ${[...new Set([...list,...r.symptoms.map(s=>s.name)])].map(k=>`<label class="cb"><input type="checkbox" name="sym" value="${k}" ${r.symptoms.some(s=>s.name===k)?'checked':''}> ${SYM_LABEL[k][lang]}</label>`).join('')}
+ </div><button class="btn" data-act="saveEdit">${t('save')}</button><button class="btn secondary" data-act="cancelEdit">${t('cancel')}</button>`;
+}
+function viewResult(){
+ const v=getVisits().find(x=>x.id===state.resultId);if(!v)return'';
+ const rule=RULES.find(r=>r.id===v.flag.rule_id);const lv=v.flag.level;
+ const title=t(lv+'Title');
+ let h=`<div class="banner ${lv}">${title}${rule&&rule.emergency?`<div style="font-size:16px;margin-top:4px">⚠ ${t('emergency')}</div>`:''}</div>
+ <div class="card"><b>${esc(v.patient_name)}</b>${v.gestation_months!=null?' · '+v.gestation_months+(lang==='hi'?' महीने':' mo'):''} · ${esc(villageName(v.village))}<br>
+ ${rule?`<p><b>${t('why')}:</b> ${esc(rule.reason[lang])}</p><p><b>→</b> ${esc(rule.action[lang])}</p><p class="hint" style="text-align:left">${t('ruleLbl')} ${rule.id}</p>`
+  :`<p>${esc(adviceText(v))}</p>`}</div>`;
+ if(lv!=='green'){
+  const anm=(settings.anm||'').replace(/\D/g,''),amb=(settings.ambulance||'108').replace(/[^\d+]/g,'');
+  h+=anm?`<a class="btn" data-log="call_anm" href="tel:+${anm}">${t('callANM')}</a>`:`<button class="btn" data-act="needNum">${t('callANM')}</button>`;
+  if(lv==='red')h+=`<a class="btn red" data-log="call_ambulance" href="tel:${amb}">${t('callAmb')} (${esc(amb)})</a>`;
+  h+=`<a class="btn wa" data-log="whatsapp" target="_blank" rel="noopener" href="https://wa.me/${anm}?text=${encodeURIComponent(waMessage(v))}">${t('waBtn')}</a>`;
+ }
+ if(lv==='red'&&rule){
+  const nf=nearestFacilities(v.village,rule.needs);
+  h+=`<div class="card"><h3>${t('nearest')} <span class="tag">${t('sample')}</span></h3>${nf.filtered?'':`<div class="hint">${t('relaxed')}</div>`}
+  ${nf.list.map(f=>`<div class="field" style="align-items:flex-start"><div style="flex:1"><b>${f.name}</b> · ${f.km.toFixed(1)} km<br><span class="tag">${TYPE_LABEL[f.type][lang]}</span>${f.tags.map(g=>`<span class="tag">${TAG_LABEL[g][lang]}</span>`).join('')}</div><a class="btn small secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}">${t('directions')}</a></div>`).join('')}</div>`;
+ }
+ h+=`<div class="hint">✔ ${t('saved')}</div><button class="btn secondary" data-act="repeat">${t('repeat')}</button><button class="btn green" data-act="newVisit">🎤 ${t('newVisit')}</button>`;
+ return h;
+}
+function viewDashboard(){
+ if(user.role==='ASHA')return`<div class="card bad">${t('noAccess')}</div>`;
+ const all=getVisits();
+ const rank={red:0,amber:1,green:2};
+ let rows=all.filter(v=>v.flag.level!=='green');
+ if(state.fRisk!=='all')rows=rows.filter(v=>v.flag.level===state.fRisk);
+ if(state.fVillage!=='all')rows=rows.filter(v=>v.village===state.fVillage);
+ rows.sort((a,b)=>rank[a.flag.level]-rank[b.flag.level]||b.ts-a.ts);
+ const heat=VILLAGES.map(vl=>{const r=all.filter(v=>v.village===vl.id&&v.flag.level==='red').length,a=all.filter(v=>v.village===vl.id&&v.flag.level==='amber').length;
+  return`<div><b>${vl.name}</b><br><span class="pill red">${r}</span> <span class="pill amber">${a}</span></div>`;}).join('');
+ return`<h2>${t('dashboard')}</h2><div class="heat">${heat}</div>
+ <div class="card"><div class="row"><select data-change="fRisk"><option value="all">${t('risk')}: ${t('all')}</option><option value="red" ${state.fRisk==='red'?'selected':''}>RED</option><option value="amber" ${state.fRisk==='amber'?'selected':''}>AMBER</option></select>
+ <select data-change="fVillage"><option value="all">${t('fVillage')}: ${t('all')}</option>${VILLAGES.map(v=>`<option value="${v.id}" ${state.fVillage===v.id?'selected':''}>${v.name}</option>`).join('')}</select></div></div>
+ <div class="card scroll"><h3>${t('flagged')} (${rows.length})</h3><table><tr><th>${t('time')}</th><th>${t('patient')}</th><th>${t('fVillage')}</th><th>${t('flag')}</th><th>${t('why')}</th><th>${t('referral')}</th><th>${t('ashaCol')}</th></tr>
+ ${rows.map(v=>{const rule=RULES.find(r=>r.id===v.flag.rule_id);const u=USERS.find(x=>x.id===v.createdBy);
+  return`<tr><td>${fmtTime(v.ts)}</td><td><b>${esc(v.patient_name)}</b>${v.gestation_months!=null?'<br>'+v.gestation_months+(lang==='hi'?' महीने':' mo'):''}</td><td>${esc(villageName(v.village))}</td>
+  <td><span class="pill ${v.flag.level}">${v.flag.rule_id||''}</span></td><td>${rule?esc(rule.reason[lang]):''}</td>
+  <td><button class="btn small secondary" data-act="refCycle" data-id="${v.id}">${t('st_'+v.referral)}</button></td><td>${esc(u?u.name:'')}</td></tr>`;}).join('')}</table>
+ <div class="hint" style="text-align:left">${t('clickRef')} · ${t('sample')}</div></div>`;
+}
+function viewSettings(){
+ return`<h2>${t('settings')}</h2><div class="card">
+ <label>${t('speechLang')}</label><select data-change="lang"><option value="hi" ${lang==='hi'?'selected':''}>हिन्दी</option><option value="en" ${lang==='en'?'selected':''}>English</option></select>
+ <label>${t('anmPhone')}</label><input id="s_anm" inputmode="numeric" value="${esc(settings.anm)}" placeholder="91XXXXXXXXXX">
+ <label>${t('docPhone')}</label><input id="s_doc" inputmode="numeric" value="${esc(settings.doctor)}">
+ <label>${t('ambNum')}</label><input id="s_amb" inputmode="numeric" value="${esc(settings.ambulance)}">
+ <button class="btn" data-act="saveSettings">${t('save')}</button></div>`;
+}
+function runTests(){
+ return TESTS.map(([txt,exp])=>{
+  const conf=0.95;const r=extract(txt,conf);
+  const got=r._lowConf?'repeat':triage(r).level;
+  return{txt,exp,got,ok:exp.includes(got),rule:r._lowConf?'':(triage(r).rule?triage(r).rule.id:'')};
+ });
+}
+function viewTests(){
+ const res=runTests();const n=res.filter(x=>x.ok).length;
+ return`<h2>${t('tests')}: ${n} / ${res.length}</h2><div class="card scroll"><table><tr><th>#</th><th>Input</th><th>Expected</th><th>Got</th><th></th></tr>
+ ${res.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.txt)}</td><td>${x.exp.join(' / ')}</td><td>${x.got} ${x.rule}</td><td class="${x.ok?'ok':'bad'}">${x.ok?'✔':'✘'}</td></tr>`).join('')}</table>
+ <div class="hint" style="text-align:left">Draft expectations from the pack. Final expected results must come from a clinician-approved rule set. For real accuracy testing, speak each phrase into the mic from the Home screen in 2-3 voices.</div></div>`;
+}
+
+/* =====================  EVENTS  ===================== */
+const actions={
+ lang(){lang=lang==='hi'?'en':'hi';settings.lang=lang;store.set('aawaaz_settings',settings);stopAll();render();},
+ pick(d){state.pick=d.uid;state.loginErr='';render();},
+ enter(){
+  const code=($('#otp')||{}).value;
+  if(!state.pick){state.loginErr=t('pickUser');render();return;}
+  if(code!=='1234'){state.loginErr=t('wrongOtp');render();return;}
+  user=USERS.find(u=>u.id===state.pick);state.loginErr='';state.screen=user.role==='ASHA'?'home':'dashboard';render();
+ },
+ logout(){stopAll();user=null;state.screen='login';state.pick=null;render();},
+ nav(d){stopAll();state.token++;state.screen=d.to;state.msg='';render();},
+ mic(){doMic();},
+ stopMic(){stopListening();},
+ typed(){const v=($('#typed')||{}).value;if(v&&v.trim())handleTranscript(v.trim(),0.95);},
+ chip(d){handleTranscript(DEMO_PHRASES[+d.i],0.95);},
+ confirm(){doConfirm();},
+ edit(){state.token++;stopAll();state.screen='edit';render();},
+ answer(){
+  state.token++;stopAll();const tok=state.token;
+  listenOnce().then(r=>{
+   if(state.token!==tok||state.screen!=='confirm')return;
+   const rec=state.draft;
+   if(rec.followup)applyFollowup(rec,r.text);else applyCorrection(rec,r.text);
+   state.token++;render();confirmLoop(state.token);
+  }).catch(()=>{});
+  speak('').then(()=>{});
+ },
+ fuSave(){
+  const rec=state.draft;const s=+($('#fu_s')||{}).value,d=+($('#fu_d')||{}).value;
+  if(s&&d){rec.vitals.bp_systolic=s;rec.vitals.bp_diastolic=d;rec.field_confidence.vitals=1;}
+  if($('#fu_v')&&$('#fu_v').checked&&!rec.symptoms.some(x=>x.name==='blurred vision'))rec.symptoms.push({name:'blurred vision',duration_days:null,severity:null});
+  rec.followup=null;rec.missing_fields=missingFields(rec);state.token++;render();confirmLoop(state.token);
+ },
+ fuSkip(){const rec=state.draft;rec.followup=null;rec.missing_fields=missingFields(rec);state.token++;render();confirmLoop(state.token);},
+ saveEdit(){
+  const r=state.draft;
+  r.patient_name=($('#e_name').value||'').trim()||null;
+  r.visit_type=$('#e_type').value;
+  const m=parseInt($('#e_m').value,10);r.gestation_months=r.visit_type==='ANC'&&!isNaN(m)?m:null;
+  const s=parseInt($('#e_s').value,10),d=parseInt($('#e_d').value,10);
+  r.vitals.bp_systolic=isNaN(s)?null:s;r.vitals.bp_diastolic=isNaN(d)?null:d;
+  const chosen=[...document.querySelectorAll('input[name=sym]:checked')].map(x=>x.value);
+  r.symptoms=chosen.map(k=>r.symptoms.find(x=>x.name===k)||{name:k,duration_days:null,severity:null});
+  r.danger_signs_mentioned=chosen;
+  r.field_confidence={patient_name:1,gestation_months:1,symptoms:1,vitals:1};
+  r.followup=null;r.missing_fields=missingFields(r);r._lowConf=false;
+  state.screen='confirm';state.token++;render();confirmLoop(state.token);
+ },
+ cancelEdit(){state.screen='confirm';state.token++;render();confirmLoop(state.token);},
+ repeat(){
+  if(state.screen==='result'){const v=getVisits().find(x=>x.id===state.resultId);if(v)speak(adviceText(v));}
+  else if(state.draft)speak(buildPrompt(state.draft));
+ },
+ newVisit(){stopAll();state.screen='home';state.msg='';render();doMic();},
+ needNum(){alert(t('needNum'));actions.nav({to:'settings'});},
+ refCycle(d){
+  const all=getVisits();const v=all.find(x=>x.id===d.id);if(!v)return;
+  v.referral={none:'referred',referred:'reached',reached:'none'}[v.referral];putVisits(all);render();
+ },
+ saveSettings(){
+  settings.anm=$('#s_anm').value.trim();settings.doctor=$('#s_doc').value.trim();settings.ambulance=$('#s_amb').value.trim()||'108';
+  store.set('aawaaz_settings',settings);alert('✔');
+ }
+};
+const changes={
+ village(v){state.draft.village=v;},
+ fRisk(v){state.fRisk=v;render();},
+ fVillage(v){state.fVillage=v;render();},
+ lang(v){lang=v;settings.lang=v;store.set('aawaaz_settings',settings);render();}
+};
+document.addEventListener('click',e=>{
+ const lg=e.target.closest('[data-log]');
+ if(lg&&state.resultId)logAction(state.resultId,lg.dataset.log);
+ const b=e.target.closest('[data-act]');
+ if(b&&actions[b.dataset.act])actions[b.dataset.act](b.dataset);
+});
+document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.dataset.change;if(a&&changes[a])changes[a](e.target.value);});
+window.addEventListener('online',()=>{const a=getVisits();a.forEach(v=>v.synced=true);putVisits(a);render();});
+window.addEventListener('offline',render);
+setInterval(()=>{if(state.screen==='dashboard'&&!(document.activeElement&&document.activeElement.tagName==='SELECT'))render();},4000);
+
+seed();render();
 </script>
-</body></html>
+</body>
+</html>

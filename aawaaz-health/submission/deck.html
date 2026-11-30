@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:#14201e}
+.s{width:1280px;height:720px;padding:64px 80px;page-break-after:always;position:relative;background:#f4f7f6;overflow:hidden}
+.s.dark{background:#0f766e;color:#fff}h1{font-size:64px;margin:0 0 12px}h2{font-size:42px;margin:0 0 28px;color:#0f766e}.dark h2{color:#fff}
+p,li{font-size:24px;line-height:1.45}ul{padding-left:28px}li{margin:8px 0}.k{font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:#5d6b68;margin-bottom:10px}
+.dark .k{color:#bfe6e0}.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.c{background:#fff;border-radius:18px;padding:22px 26px;border:1px solid #dbe4e2}.c b{font-size:22px;display:block;margin-bottom:6px;color:#0f766e}.c p{font-size:19px;margin:0}
+.big{font-size:56px;font-weight:800;color:#0f766e}.r{color:#c62828}.a{color:#b26a00}.gr{color:#1b7f3b}
+.foot{position:absolute;bottom:28px;left:80px;font-size:14px;color:#5d6b68}.dark .foot{color:#bfe6e0}
+.flow{display:flex;gap:10px;align-items:stretch}.flow div{flex:1;background:#fff;border-radius:14px;padding:16px;font-size:18px;border:1px solid #dbe4e2}.flow div b{display:block;color:#0f766e;font-size:20px}
+.q{font-size:30px;font-style:italic;border-left:6px solid #0f766e;padding-left:22px;margin:24px 0}
+</style></head><body>
+<div class="s dark"><div class="k">Healthcare access · Voice-first prototype</div><h1 style="font-size:88px">Aawaaz Health</h1>
+<p style="font-size:32px;max-width:900px">An ASHA describes a home visit aloud in her own language. The app records it, checks it against danger-sign rules, and tells her, out loud, who needs help now.</p>
+<p class="q" style="border-color:#fff;color:#e6fffb">"Sunita, aath mahine ki garbhwati hain, sar mein tez dard hai aur pairon mein sujan hai."</p><div class="foot">Navya Gupta · VIT Bhopal University</div></div>
+
+<div class="s"><div class="k">The problem</div><h2>Danger signs get missed in paper registers</h2><div class="g">
+<div><p><span class="big">10 lakh+</span><br>ASHA workers are the first point of care for pregnant women and newborns in rural India.</p>
+<ul><li>Visits are recorded on paper or in text-heavy apps: minutes per patient, often incomplete</li><li>High BP, bleeding or reduced fetal movement go unrecognised until late</li><li>Most software expects reading and typing in English</li></ul></div>
+<div class="c" style="align-self:start"><b>Who pays the price</b><p>Pregnant women and newborns, who are referred late.<br><br>ANMs and PHC doctors, who receive poor-quality data and can't act early.</p></div></div></div>
+
+<div class="s" style="padding-top:36px;padding-bottom:30px"><div class="k">Our users</div><h2 style="margin-bottom:12px">Built for the ASHA's hands, eyes and language</h2><p><b>How many:</b> about 10 lakh ASHAs serve roughly 2.5 crore births a year in India, with about 1.5 lakh ANMs and 25,000+ PHCs above them. Our first users are ASHAs in one block; the same tool can serve every state.</p><div class="g3">
+<div class="c"><b>ASHA (primary)</b><p>Limited formal education, works in Hindi or regional speech, on a basic Android phone, with her hands busy holding a baby or a BP cuff.</p></div>
+<div class="c"><b>ANM (supervisor)</b><p>Gets red-flag calls and WhatsApp summaries and sees a dashboard of flagged patients across villages.</p></div>
+<div class="c"><b>PHC doctor / family</b><p>Receives earlier, better-structured referrals. The family hears the reason in their own language.</p></div></div>
+<h2 style="font-size:28px;margin:18px 0 6px">Why voice?</h2><p>No reading or typing needed · hands stay free · seconds instead of minutes · hearing the reason builds trust · ASHAs already report by talking.</p></div>
+
+<div class="s"><div class="k">The prototype · working end to end</div><h2>Speak → confirm → flag → act</h2><div class="flow">
+<div><b>1 · Speak</b>One big mic button. Hindi or Hinglish visit description.</div><div><b>2 · Extract</b>Turned into a record: months, BP, Hb, symptoms, negations.</div>
+<div><b>3 · Ask</b>Missing BP? It asks aloud: "Kya BP naapa?"</div><div><b>4 · Read-back</b>Speaks the record back; she says "Haan".</div>
+<div><b>5 · Flag</b><span class="r">Red</span> / <span class="a">Amber</span> / <span class="gr">Green</span> from fixed rules, spoken aloud.</div><div><b>6 · Act</b>Call 108 or ANM, WhatsApp summary, nearest FRU.</div></div>
+<div class="g" style="margin-top:34px"><div class="c"><b>Test result</b><p>15 / 15 Hindi/Hinglish test phrases give the expected result on the built-in Test screen: 12 danger flags, 3 normal visits and 1 unclear recording that triggers "please repeat". Typed set from our design pack; real ASHA voice recordings are next.</p></div>
+<div class="c"><b>Runs anywhere</b><p>A web app in Chrome on any Android phone. No API keys, no install, starts with one command (docker compose up). Mock OTP login for ASHA, ANM and doctor roles. Visits saved on the device.</p></div></div></div>
+
+<div class="s"><div class="k">Safety by design</div><h2>The AI listens. Rules decide.</h2><div class="g">
+<ul><li>The extractor only pulls out what was said; it never decides the flag</li><li>12 danger-sign rules in code (9 antenatal ANC-01 to ANC-09, 3 newborn NB-01 to NB-03), each with an ID, a Hindi + English reason and an action</li><li>Read-back lets the ASHA catch mistakes before saving</li><li>Every record keeps its audit trail: transcript, rules fired, rule version, who confirmed it, time</li></ul>
+<div class="c" style="align-self:start"><b>Clearly labelled</b><p>Decision support, not diagnosis. Rules are based on MoHFW antenatal danger signs and must be validated by clinicians before field use.</p></div></div></div>
+
+<div class="s"><div class="k">What it depends on</div><h2>What it depends on</h2><p style="font-size:20px"><b>Today:</b> speech-to-text and text-to-speech built into the phone's browser (free), with Hindi/Hinglish extraction and danger-sign rules written in our own code. No paid AI model or key. <b>If these get costly or stop working:</b> the rules and record keep working offline, the ASHA can type instead of speak, and speech can move to free government Bhashini or on-device open models (e.g. Whisper/IndicConformer). The flag never depends on an outside AI.</p><div class="g">
+<div class="c"><b>Next voice tools</b><p>Bhashini or Sarvam for better Hindi and regional speech; an LLM only to extract fields, behind the same rules. Needs a basic Android phone with mic.</p></div>
+<div class="c"><b>Clinical</b><p>Clinician sign-off on the rule set, an ANM escalation protocol, and an accurate facility registry (FRU/CHC/PHC).</p></div>
+<div class="c"><b>Institutional</b><p>State NHM / district health office buy-in, alignment with existing ASHA reporting formats and incentives.</p></div>
+<div class="c"><b>Trust & compliance</b><p>DPDP Act consent, role-based access, encryption, and accuracy in noisy homes and across dialects.</p></div></div></div>
+
+<div class="s"><div class="k">Launch plan</div><h2>From prototype to district pilot</h2><div class="g3">
+<div class="c"><b>Month 0–2 · First users</b><p>Reach ASHAs through ANM monthly meetings at one PHC near Bhopal and via local NGOs. Interview 15–20 ASHAs and ANMs near Bhopal. Record a real phrase test set. Get clinician review of rules. Add Bhashini speech recognition.</p></div>
+<div class="c"><b>Month 3–5 · Pilot</b><p>20 ASHAs, 1 PHC block, with an NGO or NHM partner. Measure time per record, completeness, danger-sign detection vs clinician review, and time from flag to facility.</p></div>
+<div class="c"><b>Month 6–12 · Scale</b><p>Offline voice, postnatal and newborn flows, state register export, district dashboard. Funded by CSR, health grants and state NHM procurement.</p></div></div>
+<p style="margin-top:30px"><b>Roadmap:</b> more languages and dialects · trend alerts (rising BP) · visit scheduling by voice · referral outcome tracking · learning mode for ASHAs.</p></div>
+
+<div class="s dark"><div class="k">The ask</div><h1>Every ASHA's voice,<br>turned into earlier care.</h1><p style="font-size:28px;max-width:950px">We're looking for a pilot partner (NGO / PHC / district health office), clinical advisors to validate the rules, and mentors in public-health deployment.</p>
+<p style="font-size:22px">Prototype: Aawaaz Health · open-source, runs with no keys · decision support only</p><div class="foot">Navya Gupta · VIT Bhopal University</div></div>
+</body></html>

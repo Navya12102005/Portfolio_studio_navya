@@ -1,30 +1,31 @@
-# Aawaaz Health — voice-first companion for ASHA workers
+# Aawaaz Health: a voice-first companion for ASHA workers
 
-An ASHA taps one button and describes a home visit in Hindi or Hinglish. The app turns the speech into a structured record, reads it back for confirmation, asks for BP if it is missing, and returns a green, amber or red danger-sign flag. The flag comes from fixed rules in code, never from an AI model. For red flags there are one-tap buttons to call 108 or the ANM, send a WhatsApp summary, and find the nearest suitable facility.
+An ASHA taps one button and describes a home visit aloud in Hindi or Hinglish. The app turns the speech into a structured record, reads it back, and asks one follow-up if something is missing. It then checks the visit against fixed danger-sign rules (9 antenatal, 3 newborn) and gives a **red, amber or green** result with a spoken reason. A red flag offers one-tap buttons to call the ANM or 108, send a WhatsApp summary, and see the nearest suitable facility.
 
-> Prototype. Decision support only, not a diagnosis. Facility data and patients are sample data. Rules are pending clinician validation.
+> Prototype. Decision support only, not a diagnosis. Facilities, patients and rules are sample data and need clinician validation before field use.
 
-## Run it (no keys, no install)
-Open `index.html` in **Chrome** (Android or desktop) and allow the microphone. Or serve the folder:
+## Run it with one command (no keys needed)
 ```bash
-npx serve .
+docker compose up --build
 ```
-If the mic is unavailable, use the demo phrases or the text box.
+Open **http://localhost:3000**. Log in as any demo user with OTP **1234**.
 
-## Core flow
-1. Speak: browser Web Speech API (`hi-IN` / `en-IN`).
-2. Extract: `engine.js → extract()` turns the transcript into a record (name, months, BP, Hb, temperature, symptoms, negations, missing fields).
-3. Follow-up: if BP is missing, the app asks aloud "Kya BP naapa?" and listens for the reading.
-4. Read-back: the record is spoken aloud; the ASHA says "Haan" or "Nahi", or taps a button.
-5. Rules: `engine.js → RULES` (R1–R7 red, A1–A6 amber), each with an id, a Hindi and English reason, and an action.
-6. Result: a coloured banner, spoken advice, 108/ANM call links, a WhatsApp summary, the nearest facility (haversine distance), and an audit trail.
-7. Dashboard: flagged patients for the ANM (10 seeded patients plus live visits, stored on the device).
+Without Docker, open `index.html` in Chrome. Voice input needs Chrome or Edge (Android or desktop) and mic permission. Without a mic, use the text box or the demo phrases.
 
-## Test
-```bash
-node test.js   # 15 Hindi/Hinglish phrases → expected flag (15/15 on developer-written phrases)
-```
-Replace these with real recorded ASHA phrases before quoting accuracy.
+## What works
+- Mock OTP login for 3 roles: ASHA (Radha), ANM (Anita), Doctor (Dr. Rao)
+- Hindi speech to text and spoken replies via the browser Web Speech API (free, no key)
+- Extraction of name, gestation, BP, symptoms and negations from Hinglish or Devanagari, plus a follow-up question when BP is missing
+- Spoken read-back and confirmation
+- Rule engine: ANC-01 to ANC-09 and NB-01 to NB-03. The flag is always decided by code, never by an AI model
+- Result screen with the reason spoken aloud, ANM and 108 call buttons, a WhatsApp summary, and the nearest facility with directions
+- Recent visits saved on the phone, with an online/offline badge and a Hindi/English toggle
+- Built-in **Test** screen: 15/15 phrases from the design pack give the expected result
 
-## Swap in an LLM later
-`extract()` is a deterministic placeholder that keeps the prototype key-free. It can be replaced with an LLM (Sarvam, Gemini and similar) that returns the same JSON. `evaluate()` must stay rule-based.
+## Environment
+No `.env` is needed. `.env.example` only reserves a name for a future cloud speech provider.
+
+## Files
+- `index.html`: the whole app (HTML, CSS, JS, rules)
+- `Dockerfile`, `docker-compose.yml`: nginx serving the app on port 3000
+- `submission/`: pitch deck PDF and a demo screen recording
